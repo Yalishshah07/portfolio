@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROOT@AU-E9 // CS & Cyber Portfolio | Air University Islamabad</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Space Grotesk & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        voidBlack: '#050505',
+                        obsidianDark: '#0a0a0c',
+                        carbon: '#111115',
+                        crimsonNeon: '#ff1e27',
+                        crimsonDeep: '#991b1b',
+                        bloodRed: '#dc2626'
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+           BASE PITCH-BLACK & CRIMSON HACKER THEME STYLES
+           ========================================================= */
+        body {
+            background-color: #050505;
+            color: #e5e5e5;
+            overflow-x: hidden;
+        }
+
+        @media (pointer: fine) {
+            body, a, button, input, textarea {
+                cursor: none !important;
+            }
+        }
+
+        /* Subtle CRT Scanline Overlay */
+        .crt-scanlines {
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.32) 50%
+            ), linear-gradient(
+                90deg,
+                rgba(255, 30, 39, 0.03),
+                rgba(0, 0, 0, 0.01),
+                rgba(255, 30, 39, 0.03)
+            );
+            background-size: 100% 3px, 6px 100%;
+        }
+
+        /* Custom Crimson Reticle Cursor */
+        #cursor-dot {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 6px;
+            background-color: #ff1e27;
+            box-shadow: 0 0 10px #ff1e27, 0 0 20px #ff1e27;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.18s, height 0.18s, background-color 0.18s;
+        }
+
+        #cursor-ring {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 38px;
+            height: 38px;
+            border: 1.5px solid rgba(255, 30, 39, 0.75);
+            box-shadow: 0 0 15px rgba(255, 30, 39, 0.25);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                        height 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.25s,
+                        background-color 0.25s,
+                        border-radius 0.25s;
+        }
+
+        #cursor-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            color: #ff1e27;
+            opacity: 0;
+            white-space: nowrap;
+            transition: opacity 0.2s ease;
+        }
+
+        #cursor-ring.cursor-hover {
+            width: 58px;
+            height: 58px;
+            background-color: rgba(255, 30, 39, 0.12);
+            border-color: #ff1e27;
+        }
+
+        #cursor-ring.cursor-zoom {
+            width: 82px;
+            height: 82px;
+            background-color: rgba(10, 10, 12, 0.82);
+            border-color: #ff1e27;
+            border-style: dashed;
+            backdrop-filter: blur(2px);
+        }
+
+        #cursor-ring.cursor-zoom #cursor-label {
+            opacity: 1;
+        }
+
+        @media (pointer: coarse) {
+            #cursor-dot, #cursor-ring {
+                display: none !important;
+            }
+        }
+
+        /* Tactical HUD Corner Brackets */
+        .hud-frame {
+            position: relative;
+        }
+        .hud-frame::before,
+        .hud-frame::after {
+            content: '';
+            position: absolute;
+            width: 16px;
+            height: 16px;
+            border-color: #ff1e27;
+            pointer-events: none;
+            z-index: 20;
+            transition: all 0.3s ease;
+        }
+        .hud-frame::before {
+            top: -1px;
+            left: -1px;
+            border-top: 2px solid #ff1e27;
+            border-left: 2px solid #ff1e27;
+        }
+        .hud-frame::after {
+            bottom: -1px;
+            right: -1px;
+            border-bottom: 2px solid #ff1e27;
+            border-right: 2px solid #ff1e27;
+        }
+        .hud-frame:hover::before,
+        .hud-frame:hover::after {
+            width: 26px;
+            height: 26px;
+            box-shadow: 0 0 12px rgba(255, 30, 39, 0.6);
+        }
+
+        /* Subtle Glitch Headline Animation */
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.75;
+            pointer-events: none;
+        }
+        .glitch-text::before {
+            color: #ff1e27;
+            z-index: -1;
+            animation: glitch-anim-1 3.5s infinite linear alternate-reverse;
+        }
+        .glitch-text::after {
+            color: #7f1d1d;
+            z-index: -2;
+            animation: glitch-anim-2 2.8s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim-1 {
+            0%, 92%, 100% { transform: translate(0); }
+            94% { transform: translate(-2px, 1px); }
+            96% { transform: translate(2px, -1px); }
+            98% { transform: translate(-1px, -1px); }
+        }
+        @keyframes glitch-anim-2 {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(2px, 1px); }
+            95% { transform: translate(-2px, -1px); }
+            97% { transform: translate(1px, 2px); }
+        }
+
+        /* Scroll Reveal Animation States */
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: all 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 3D Perspective Tilt & Smooth Hover Image Zoom */
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .tilt-card-inner {
+            transform: translateZ(20px);
+        }
+
+        .zoom-container {
+            overflow: hidden;
+        }
+        .zoom-img {
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+        }
+        .zoom-container:hover .zoom-img {
+            transform: scale(1.09);
+            filter: contrast(1.08) saturate(1.1);
+        }
+
+        /* Custom Red & Black Scrollbar */
+        ::-webkit-scrollbar {
+            width: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ff1e27;
+        }
+    </style>
+</head>
+<body class="bg-voidBlack selection:bg-crimsonNeon/30 selection:text-red-200 antialiased">
+
+    <!-- Subtle Red Binary Matrix Rain Background Canvas -->
+    <canvas id="matrix-canvas" class="fixed inset-0 w-full h-full pointer-events-none -z-20 opacity-25"></canvas>
+
+    <!-- Faint CRT Scanlines Overlay -->
+    <div class="crt-scanlines fixed inset-0 pointer-events-none z-30 opacity-45"></div>
+
+    <!-- Ambient Crimson Glows -->
+    <div class="fixed top-[-12%] left-[-10%] w-[42vw] h-[42vw] rounded-full bg-red-600/10 blur-[140px] pointer-events-none -z-10 animate-pulse-slow"></div>
+    <div class="fixed bottom-[-12%] right-[-10%] w-[42vw] h-[42vw] rounded-full bg-red-900/15 blur-[140px] pointer-events-none -z-10 animate-pulse-slow"></div>
+
+    <!-- Custom Crimson Reticle Cursor -->
+    <div id="cursor-dot"></div>
+    <div id="cursor-ring">
+        <span id="cursor-label">[+ ZOOM]</span>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- =========================================================
+         STICKY GLASSMORPHIC BLACK-AND-RED HUD NAVBAR
+         ========================================================= -->
+    <header class="fixed top-0 inset-x-0 z-40 backdrop-blur-md bg-voidBlack/85 border-b border-red-950/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="#home" class="interactive-target flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-lg bg-crimsonNeon/10 border border-crimsonNeon/60 flex items-center justify-center text-crimsonNeon font-mono font-bold text-sm shadow-[0_0_15px_rgba(255,30,39,0.25)] group-hover:bg-crimsonNeon group-hover:text-voidBlack transition-all">
+                    &gt;_
+                </div>
+                <span class="font-mono font-bold text-neutral-100 tracking-tight text-sm sm:text-base">
+                    ~/air-uni<span class="text-crimsonNeon">/e9-isb</span>
+                </span>
+            </a>
+
+            <!-- Desktop HUD Links -->
+            <nav class="hidden md:flex items-center gap-7 text-xs font-mono tracking-wider text-neutral-400">
+                <a href="#about" class="interactive-target hover:text-crimsonNeon transition-colors">01. ABOUT</a>
+                <a href="#skills" class="interactive-target hover:text-crimsonNeon transition-colors">02. ARSENAL</a>
+                <a href="#projects" class="interactive-target hover:text-crimsonNeon transition-colors">03. LABS_&amp;_GALLERY</a>
+                <a href="#contact" class="interactive-target px-4 py-2 rounded-lg bg-crimsonNeon/15 text-crimsonNeon border border-crimsonNeon/50 hover:bg-crimsonNeon hover:text-voidBlack font-bold transition-all shadow-[0_0_15px_rgba(255,30,39,0.2)]">
+                    04. UPLINK
+                </a>
+            </nav>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" aria-label="Toggle Menu" class="interactive-target md:hidden p-2.5 rounded-lg bg-carbon border border-red-950 text-neutral-200 hover:text-crimsonNeon">
+                <i class="fa-solid fa-bars text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-obsidianDark/95 backdrop-blur-xl border-b border-red-950 px-6 py-5 space-y-4 font-mono text-xs">
+            <a href="#about" class="mobile-link block text-neutral-300 hover:text-crimsonNeon py-1">01. ABOUT // DOSSIER</a>
+            <a href="#skills" class="mobile-link block text-neutral-300 hover:text-crimsonNeon py-1">02. ARSENAL // TECH_STACK</a>
+            <a href="#projects" class="mobile-link block text-neutral-300 hover:text-crimsonNeon py-1">03. LABS_&amp;_GALLERY</a>
+            <a href="#contact" class="mobile-link block text-crimsonNeon font-bold py-1">04. UPLINK &rarr;</a>
+        </div>
+    </header>
+
+    <!-- =========================================================
+         HERO SECTION: TACTICAL PORTRAIT + INTERACTIVE BASH SHELL
+         ========================================================= -->
+    <section id="home" class="min-h-screen pt-28 pb-16 flex items-center relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Column: Status Badge, Glitch Headline & Interactive Terminal -->
+                <div class="lg:col-span-7 space-y-6 reveal active">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-md bg-carbon border border-red-900/70 text-[11px] sm:text-xs font-mono text-red-400 shadow-[0_0_20px_rgba(255,30,39,0.12)]">
+                        <span class="w-2 h-2 rounded-full bg-crimsonNeon animate-ping"></span>
+                        <span>STATUS: ACTIVE // AIR UNIVERSITY E-9, ISLAMABAD</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
+                        Engineering secure systems &amp; code from <span class="glitch-text text-crimsonNeon" data-text="Sector E-9.">Sector E-9.</span>
+                    </h1>
+
+                    <p class="text-neutral-400 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Identity: <strong class="text-white font-semibold">Syed Yalish Hussain</strong> — <span class="text-crimsonNeon font-mono text-sm sm:text-base">BSCS_UNDERGRAD</span> at <strong class="text-neutral-200">Air University Islamabad</strong>. Focused on C++ systems, full-stack architecture, network security, and machine intelligence.
+                    </p>
+
+                    <!-- Interactive Live Bash Terminal (Auto-types + Accepts User Commands!) -->
+                    <div class="hud-frame rounded-xl bg-obsidianDark/95 border border-red-950/90 shadow-[0_0_35px_rgba(255,30,39,0.12)] overflow-hidden max-w-xl">
+                        <div class="px-4 py-2.5 bg-carbon border-b border-red-950/80 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-crimsonNeon"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-red-800"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-neutral-700"></span>
+                            </div>
+                            <span class="text-[11px] font-mono text-neutral-500">root@au-e9-isb:~/portfolio</span>
+                        </div>
+                        <div id="terminal-body" class="p-4 font-mono text-xs sm:text-sm text-neutral-300 space-y-2 max-h-56 overflow-y-auto">
+                            <div>
+                                <span class="text-crimsonNeon">root@au-e9:~$</span> <span class="text-neutral-100">cat /etc/air_uni_e9.conf</span>
+                            </div>
+                            <div class="text-neutral-400 pl-3 border-l border-red-900/70 text-xs space-y-0.5">
+                                <div>INSTITUTION = "Air University, Main Campus (E-9), Islamabad"</div>
+                                <div>DEGREE      = "BS Computer Science (BSCS)"</div>
+                                <div>COORDINATES = "33.7145° N, 73.0247° E // Margalla Foothills"</div>
+                            </div>
+                            <div>
+                                <span class="text-crimsonNeon">root@au-e9:~$</span> <span class="text-neutral-100">./active_module.sh</span>
+                            </div>
+                            <div class="pl-3 text-red-400">
+                                &gt; <span id="typed-output" class="font-semibold text-white"></span><span class="animate-pulse text-crimsonNeon">█</span>
+                            </div>
+                            <!-- Interactive Command Output Area -->
+                            <div id="user-terminal-history" class="space-y-1.5"></div>
+                            <!-- Interactive Prompt Input -->
+                            <form id="terminal-form" class="flex items-center gap-2 pt-1 border-t border-red-950/40">
+                                <span class="text-crimsonNeon shrink-0">guest@au-e9:~$</span>
+                                <input 
+                                    type="text" 
+                                    id="terminal-input" 
+                                    autocomplete="off"
+                                    placeholder="type 'help', 'whoami', or 'skills'..." 
+                                    class="interactive-target w-full bg-transparent text-neutral-100 placeholder-neutral-600 focus:outline-none text-xs"
+                                >
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Tactical CTA Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2 font-mono text-xs sm:text-sm">
+                        <a href="#projects" class="interactive-target px-6 py-3.5 rounded-xl bg-crimsonNeon text-voidBlack font-extrabold tracking-wide shadow-[0_0_25px_rgba(255,30,39,0.35)] hover:bg-red-500 hover:-translate-y-0.5 transition-all flex items-center gap-2.5">
+                            <span>[ EXECUTE_LABS ]</span>
+                            <i class="fa-solid fa-terminal"></i>
+                        </a>
+                        <a href="#contact" class="interactive-target px-6 py-3.5 rounded-xl bg-carbon hover:bg-red-950/30 text-neutral-200 border border-red-900/70 hover:border-crimsonNeon font-semibold transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-satellite-dish text-crimsonNeon"></i>
+                            <span>OPEN_UPLINK</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Uploaded User Photo in Tactical Red-Bordered Viewport -->
+                <div class="lg:col-span-5 flex justify-center reveal">
+                    <div class="hud-frame tilt-card zoom-target relative w-full max-w-[380px] rounded-2xl p-2 bg-carbon border border-red-900/80 shadow-[0_0_45px_rgba(255,30,39,0.18)]">
+                        <!-- Top HUD Telemetry Strip -->
+                        <div class="flex items-center justify-between px-3 py-1.5 mb-1.5 bg-voidBlack/90 rounded-lg border border-red-950/80 font-mono text-[10px] text-neutral-400">
+                            <span class="text-crimsonNeon flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-crimsonNeon animate-pulse"></span>
+                                TARGET_ID // 01
+                            </span>
+                            <span>HOVER_ZOOM: READY</span>
+                        </div>
+
+                        <div class="zoom-container relative rounded-xl overflow-hidden aspect-[3/4] bg-voidBlack border border-red-950/60">
+                            <!-- User's Uploaded Photo -->
+                            <img 
+                                src="img.jpeg" 
+                                alt="Computer Science Student at Air University Islamabad with Margalla Hills in background"
+                                class="zoom-img w-full h-full object-cover object-center"
+                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80';"
+                            >
+                            <!-- Red Vignette & Bottom Shadow Overlay -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-voidBlack via-voidBlack/25 to-red-950/15 opacity-90 pointer-events-none"></div>
+
+                            <!-- Floating Campus Identity Plate -->
+                            <div class="tilt-card-inner absolute bottom-3.5 inset-x-3.5 p-3.5 rounded-xl bg-voidBlack/90 backdrop-blur-md border border-red-900/70 flex items-center justify-between">
+                                <div>
+                                    <p class="text-[11px] font-mono text-crimsonNeon tracking-wider">SECTOR E-9 // ISLAMABAD</p>
+                                    <p class="text-sm font-bold text-white mt-0.5">Air University CS Undergrad</p>
+                                </div>
+                                <div class="w-9 h-9 rounded-lg bg-crimsonNeon/15 border border-crimsonNeon/50 flex items-center justify-center text-crimsonNeon">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         01. ACADEMIC & CORE CS DOSSIER
+         ========================================================= -->
+    <section id="about" class="py-24 relative border-t border-red-950/60 bg-obsidianDark/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-14 reveal">
+                <span class="text-xs font-mono uppercase tracking-widest text-crimsonNeon">01 // ACADEMIC_DOSSIER</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">BS Computer Science @ Air University</h2>
+                <p class="text-neutral-400 mt-3 text-base sm:text-lg">
+                    Based at the main campus in Sector E-9, Islamabad—combining rigorous algorithmic theory, low-level systems engineering, and modern cybersecurity practices.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Main University Dossier Card -->
+                <div class="hud-frame tilt-card interactive-target reveal lg:col-span-2 rounded-2xl bg-carbon/90 border border-red-950/90 p-7 sm:p-8 flex flex-col justify-between hover:border-crimsonNeon/60 transition-colors">
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-12 h-12 rounded-xl bg-crimsonNeon/10 border border-crimsonNeon/40 flex items-center justify-center text-crimsonNeon text-xl">
+                                    <i class="fa-solid fa-graduation-cap"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-bold text-white">Bachelor of Science in Computer Science</h3>
+                                    <p class="text-sm text-crimsonNeon font-mono">Air University • Sector E-9, Islamabad</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-md bg-crimsonNeon/10 border border-crimsonNeon/40 text-crimsonNeon font-mono text-xs">
+                                ENROLLED // ACTIVE
+                            </span>
+                        </div>
+
+                        <p class="text-neutral-300 leading-relaxed text-sm sm:text-base mb-6">
+                            Building resilient software from the ground up—from pointer-level memory optimization in C++ and Linux kernel concepts to full-stack web applications, neural networks, and defensive security tooling.
+                        </p>
+                    </div>
+
+                    <!-- Core Coursework Modules -->
+                    <div>
+                        <p class="text-xs font-mono text-neutral-500 uppercase tracking-wider mb-3">// LOADED_COURSEWORK_MODULES</p>
+                        <div class="flex flex-wrap gap-2 font-mono">
+                            <span class="px-3 py-1.5 rounded-lg bg-voidBlack text-neutral-200 text-xs border border-red-950/90 hover:border-crimsonNeon/60 transition-colors">Data Structures &amp; Algorithms</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-voidBlack text-neutral-200 text-xs border border-red-950/90 hover:border-crimsonNeon/60 transition-colors">Operating Systems</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-voidBlack text-neutral-200 text-xs border border-red-950/90 hover:border-crimsonNeon/60 transition-colors">Computer Networks</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-voidBlack text-neutral-200 text-xs border border-red-950/90 hover:border-crimsonNeon/60 transition-colors">Information Security</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-voidBlack text-neutral-200 text-xs border border-red-950/90 hover:border-crimsonNeon/60 transition-colors">Artificial Intelligence &amp; ML</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-voidBlack text-neutral-200 text-xs border border-red-950/90 hover:border-crimsonNeon/60 transition-colors">Database Systems</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-voidBlack text-neutral-200 text-xs border border-red-950/90 hover:border-crimsonNeon/60 transition-colors">Software Engineering</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Telemetry / Stats Column -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6 reveal">
+                    <div class="tilt-card interactive-target rounded-2xl bg-carbon/90 border border-red-950/90 p-6 flex items-center gap-5 hover:border-crimsonNeon/60 transition-colors">
+                        <div class="w-14 h-14 rounded-xl bg-crimsonNeon/10 border border-crimsonNeon/40 flex items-center justify-center text-crimsonNeon text-2xl shrink-0">
+                            <i class="fa-solid fa-code-branch"></i>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold text-white font-mono">15+</div>
+                            <div class="text-xs font-mono text-neutral-400 uppercase mt-0.5">Deployed Repos &amp; Labs</div>
+                        </div>
+                    </div>
+
+                    <div class="tilt-card interactive-target rounded-2xl bg-carbon/90 border border-red-950/90 p-6 flex items-center gap-5 hover:border-crimsonNeon/60 transition-colors">
+                        <div class="w-14 h-14 rounded-xl bg-crimsonNeon/10 border border-crimsonNeon/40 flex items-center justify-center text-crimsonNeon text-2xl shrink-0">
+                            <i class="fa-solid fa-crosshairs"></i>
+                        </div>
+                        <div>
+                            <div class="text-lg font-bold text-white font-mono">E-9 SECTOR, ISB</div>
+                            <div class="text-xs font-mono text-neutral-400 mt-0.5">Faculty of Computing &amp; AI</div>
+                        </div>
+                    </div>
+
+                    <div class="tilt-card interactive-target sm:col-span-2 lg:col-span-1 rounded-2xl bg-carbon/90 border border-red-950/90 p-6 flex items-center gap-5 hover:border-crimsonNeon/60 transition-colors">
+                        <div class="w-14 h-14 rounded-xl bg-crimsonNeon/10 border border-crimsonNeon/40 flex items-center justify-center text-crimsonNeon text-2xl shrink-0">
+                            <i class="fa-solid fa-bug-slash"></i>
+                        </div>
+                        <div>
+                            <div class="text-lg font-bold text-white font-mono">SYSTEMS &amp; SEC</div>
+                            <div class="text-xs font-mono text-neutral-400 mt-0.5">C++ / Python / Linux Architecture</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         02. INTERACTIVE TECH ARSENAL
+         ========================================================= -->
+    <section id="skills" class="py-24 relative border-t border-red-950/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+                <div>
+                    <span class="text-xs font-mono uppercase tracking-widest text-crimsonNeon">02 // TECHNICAL_ARSENAL</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">Skills &amp; Combat Stack</h2>
+                </div>
+
+                <!-- Interactive Filter Matrix -->
+                <div class="flex flex-wrap gap-2" id="skill-filters">
+                    <button data-filter="all" class="skill-filter-btn interactive-target px-3.5 py-2 rounded-lg text-xs font-mono font-bold bg-crimsonNeon text-voidBlack transition-all">ALL</button>
+                    <button data-filter="systems" class="skill-filter-btn interactive-target px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-carbon text-neutral-300 border border-red-950 hover:border-crimsonNeon transition-all">SYSTEMS &amp; C++</button>
+                    <button data-filter="web" class="skill-filter-btn interactive-target px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-carbon text-neutral-300 border border-red-950 hover:border-crimsonNeon transition-all">WEB &amp; FULLSTACK</button>
+                    <button data-filter="ai" class="skill-filter-btn interactive-target px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-carbon text-neutral-300 border border-red-950 hover:border-crimsonNeon transition-all">AI &amp; DATA</button>
+                    <button data-filter="security" class="skill-filter-btn interactive-target px-3.5 py-2 rounded-lg text-xs font-mono font-semibold bg-carbon text-neutral-300 border border-red-950 hover:border-crimsonNeon transition-all">SECURITY &amp; LINUX</button>
+                </div>
+            </div>
+
+            <!-- Filterable Skill Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal" id="skills-grid">
+                <!-- C++ / STL -->
+                <div data-category="systems" class="skill-card tilt-card interactive-target group p-6 rounded-2xl bg-carbon/90 border border-red-950/90 hover:border-crimsonNeon transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-11 h-11 rounded-xl bg-crimsonNeon/10 border border-crimsonNeon/40 text-crimsonNeon flex items-center justify-center font-mono font-bold text-base group-hover:scale-110 transition-transform">C++</span>
+                        <span class="text-xs font-mono text-crimsonNeon">92%</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base">C++ / STL &amp; Pointers</h3>
+                    <p class="text-xs text-neutral-400 mt-1">DSA, Memory Management &amp; OOP</p>
+                    <div class="w-full h-1.5 bg-voidBlack rounded-full mt-4 overflow-hidden border border-red-950/60">
+                        <div class="h-full bg-gradient-to-r from-red-800 to-crimsonNeon rounded-full w-[92%]"></div>
+                    </div>
+                </div>
+
+                <!-- Python & AI -->
+                <div data-category="ai security" class="skill-card tilt-card interactive-target group p-6 rounded-2xl bg-carbon/90 border border-red-950/90 hover:border-crimsonNeon transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-11 h-11 rounded-xl bg-crimsonNeon/10 border border-crimsonNeon/40 text-crimsonNeon flex items-center justify-center text-xl group-hover:scale-110 transition-transform"><i class="fa-brands fa-python"></i></span>
+                        <span class="text-xs font-mono text-crimsonNeon">88%</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base">Python &amp; Scripting</h3>
+                    <p class="text-xs text-neutral-400 mt-1">PyTorch, Automation &amp; Packet Tools</p>
+                    <div class="w-full h-1.5 bg-voidBlack rounded-full mt-4 overflow-hidden border border-red-950/60">
+                        <div class="h-full bg-gradient-to-r from-red-800 to-crimsonNeon rounded-full w-[88%]"></div>
+                    </div>
+                </div>
+
+                <!-- Linux & Bash -->
+                <div data-category="systems security" class="skill-card tilt-card interactive-target group p-6 rounded-2xl bg-carbon/90 border border-red-950/90 hover:border-crimsonNeon transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-11 h-11 rounded-xl bg-crimsonNeon/10 border border-crimsonNeon/40 text-crimsonNeon flex items-center justify-center text-xl group-hover:scale-110 transition-transform"><i class="fa-brands fa-linux"></i></span>
+                        <span class="text-xs font-mono text-crimsonNeon">86%</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base">Linux &amp; Bash Shell</h3>
+                    <p class="text-xs text-neutral-400 mt-1">POSIX Processes, CLI &amp; Hardening</p>
+                    <div class="w-full h-1.5 bg-voidBlack rounded-full mt-4 overflow-hidden border border-red-950/60">
+                        <div class="h-full bg-gradient-to-r from-red-800 to-crimsonNeon rounded-full w-[86%]"></div>
+                    </div>
+                </div>
+
+                <!-- Network Security -->
+                <div data-category="security" class="skill-card tilt-card interactive-target group p-6 rounded-2xl bg-carbon/90 border border-red-950/90 hover:border-crimsonNeon transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-11 h-11 rounded-xl bg-crimsonNeon/10 border border-crimsonNeon/40 text-crimsonNeon flex items-center justify-center text-xl group-hover:scale-110 transition-transform"><i class="fa-solid fa-user-secret"></i></span>
+                        <span class="text-xs font-mono text-crimsonNeon">84%</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base">Network &amp; CyberSec</h3>
+                    <p class="text-xs text-neutral-400 mt-1">TCP/IP, Wireshark, Cryptography</p>
+                    <div class="w-full h-1.5 bg-voidBlack rounded-full mt-4 overflow-hidden border border-red-950/60">
+                        <div class="h-full bg-gradient-to-r from-red-800 to-crimsonNeon rounded-full w-[84%]"></div>
+                    </div>
+                </div>
+
+                <!-- JavaScript / TypeScript -->
+                <div data-category="web" class="skill-card tilt-card interactive-target group p-6 rounded-2xl bg-carbon/90 border border-red-950/90 hover:border-crimsonNeon transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-11 h-11 rounded-xl bg-crimsonNeon/10 border border-crimsonNeon/40 text-crimsonNeon flex items-center justify-center text-xl group-hover:scale-110 transition-transform"><i class="fa-brands fa-js"></i></span>
+                        <span class="text-xs font-mono text-crimsonNeon">89%</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base">JavaScript (ES6+)</h3>
+                    <p class="text-xs text-neutral-400 mt-1">Async Engines, REST APIs &amp; DOM</p>
+                    <div class="w-full h-1.5 bg-voidBlack rounded-full mt-4 overflow-hidden border border-red-950/60">
+                        <div class="h-full bg-gradient-to-r from-red-800 to-crimsonNeon rounded-full w-[89%]"></div>
+                    </div>
+                </div>
+
+                <!-- React & Tailwind -->
+                <div data-category="web" class="skill-card tilt-card interactive-target group p-6 rounded-2xl bg-carbon/90 border border-red-950/90 hover:border-crimsonNeon transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-11 h-11 rounded-xl bg-crimsonNeon/10 border border-crimsonNeon/40 text-crimsonNeon flex items-center justify-center text-xl group-hover:scale-110 transition-transform"><i class="fa-brands fa-react"></i></span>
+                        <span class="text-xs font-mono text-crimsonNeon">85%</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base">React &amp; Tailwind UI</h3>
+                    <p class="text-xs text-neutral-400 mt-1">Reactive HUDs &amp; Component Systems</p>
+                    <div class="w-full h-1.5 bg-voidBlack rounded-full mt-4 overflow-hidden border border-red-950/60">
+                        <div class="h-full bg-gradient-to-r from-red-800 to-crimsonNeon rounded-full w-[85%]"></div>
+                    </div>
+                </div>
+
+                <!-- SQL & Databases -->
+                <div data-category="ai web" class="skill-card tilt-card interactive-target group p-6 rounded-2xl bg-carbon/90 border border-red-950/90 hover:border-crimsonNeon transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-11 h-11 rounded-xl bg-crimsonNeon/10 border border-crimsonNeon/40 text-crimsonNeon flex items-center justify-center text-xl group-hover:scale-110 transition-transform"><i class="fa-solid fa-database"></i></span>
+                        <span class="text-xs font-mono text-crimsonNeon">83%</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base">SQL &amp; Data Modeling</h3>
+                    <p class="text-xs text-neutral-400 mt-1">PostgreSQL, MySQL &amp; Query Tuning</p>
+                    <div class="w-full h-1.5 bg-voidBlack rounded-full mt-4 overflow-hidden border border-red-950/60">
+                        <div class="h-full bg-gradient-to-r from-red-800 to-crimsonNeon rounded-full w-[83%]"></div>
+                    </div>
+                </div>
+
+                <!-- Git & DevSecOps -->
+                <div data-category="systems web" class="skill-card tilt-card interactive-target group p-6 rounded-2xl bg-carbon/90 border border-red-950/90 hover:border-crimsonNeon transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="w-11 h-11 rounded-xl bg-crimsonNeon/10 border border-crimsonNeon/40 text-crimsonNeon flex items-center justify-center text-xl group-hover:scale-110 transition-transform"><i class="fa-brands fa-git-alt"></i></span>
+                        <span class="text-xs font-mono text-crimsonNeon">90%</span>
+                    </div>
+                    <h3 class="font-bold text-white text-base">Git &amp; Docker Labs</h3>
+                    <p class="text-xs text-neutral-400 mt-1">Version Control &amp; Sandboxed Containers</p>
+                    <div class="w-full h-1.5 bg-voidBlack rounded-full mt-4 overflow-hidden border border-red-950/60">
+                        <div class="h-full bg-gradient-to-r from-red-800 to-crimsonNeon rounded-full w-[90%]"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         03. CS & CYBER VISUAL LAB / PROJECT GALLERY
+         ========================================================= -->
+    <section id="projects" class="py-24 relative border-t border-red-950/60 bg-obsidianDark/75">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-14 reveal">
+                <span class="text-xs font-mono uppercase tracking-widest text-crimsonNeon">03 // LABS_&amp;_VISUAL_ARCHIVE</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2">CS &amp; Cybersecurity Lab Gallery</h2>
+                <p class="text-neutral-400 mt-3 text-base">
+                    Hover over any module to engage optical reticle zoom &amp; 3D tilt, or click to inspect full architectural telemetry.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Lab 1: Packet Sniffer & Intrusion Monitor -->
+                <article 
+                    onclick="openProjectModal('Packet Sniffer & Intrusion Monitor', 'CYBERSECURITY // NETWORKS', 'Engineered a raw-socket packet sniffer in Python & C on Linux to dissect TCP/UDP/ICMP headers in real time and flag anomalous port scanning behavior.', 'https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1000&q=80', ['Python', 'Raw Sockets', 'Linux', 'CyberSec'])"
+                    class="hud-frame zoom-target tilt-card group rounded-2xl bg-carbon border border-red-950/90 overflow-hidden hover:border-crimsonNeon transition-all shadow-xl reveal">
+                    <div class="zoom-container relative h-56 bg-voidBlack">
+                        <img 
+                            src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1000&q=80" 
+                            alt="Cybersecurity Code Matrix and Intrusion Detection"
+                            class="zoom-img w-full h-full object-cover"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x500/0a0a0c/ff1e27?text=CYBERSEC+%2F%2F+PACKETS';"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-carbon via-voidBlack/20 to-red-950/25 opacity-95"></div>
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-md bg-voidBlack/90 backdrop-blur-md border border-crimsonNeon/50 text-crimsonNeon font-mono text-[11px]">
+                            NET_SEC // 01
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-white group-hover:text-crimsonNeon transition-colors">Packet Intrusion Monitor</h3>
+                            <i class="fa-solid fa-crosshairs text-neutral-600 group-hover:text-crimsonNeon transition-colors"></i>
+                        </div>
+                        <p class="text-neutral-400 text-sm mt-2.5 line-clamp-2">
+                            Low-level Linux socket analyzer inspecting live TCP/IP frames and alerting on suspicious port sweeps.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-4 font-mono">
+                            <span class="text-[11px] px-2.5 py-1 rounded bg-voidBlack border border-red-950 text-red-400">Python</span>
+                            <span class="text-[11px] px-2.5 py-1 rounded bg-voidBlack border border-red-950 text-neutral-300">TCP/IP</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Lab 2: Neural Vision Classifier -->
+                <article 
+                    onclick="openProjectModal('Neural Vision Threat Classifier', 'ARTIFICIAL INTELLIGENCE // CV', 'Trained a Convolutional Neural Network (CNN) in PyTorch to classify visual anomalies and object patterns with real-time GPU inference telemetry.', 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80', ['Python', 'PyTorch', 'OpenCV', 'Neural Nets'])"
+                    class="hud-frame zoom-target tilt-card group rounded-2xl bg-carbon border border-red-950/90 overflow-hidden hover:border-crimsonNeon transition-all shadow-xl reveal">
+                    <div class="zoom-container relative h-56 bg-voidBlack">
+                        <img 
+                            src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80" 
+                            alt="Artificial Intelligence Neural Network Core"
+                            class="zoom-img w-full h-full object-cover"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x500/0a0a0c/ff1e27?text=AI+%2F%2F+NEURAL+NETS';"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-carbon via-voidBlack/20 to-red-950/25 opacity-95"></div>
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-md bg-voidBlack/90 backdrop-blur-md border border-crimsonNeon/50 text-crimsonNeon font-mono text-[11px]">
+                            AI_CORE // 02
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-white group-hover:text-crimsonNeon transition-colors">Neural Vision Classifier</h3>
+                            <i class="fa-solid fa-crosshairs text-neutral-600 group-hover:text-crimsonNeon transition-colors"></i>
+                        </div>
+                        <p class="text-neutral-400 text-sm mt-2.5 line-clamp-2">
+                            Deep learning vision pipeline built for real-time frame classification and pattern extraction.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-4 font-mono">
+                            <span class="text-[11px] px-2.5 py-1 rounded bg-voidBlack border border-red-950 text-red-400">PyTorch</span>
+                            <span class="text-[11px] px-2.5 py-1 rounded bg-voidBlack border border-red-950 text-neutral-300">Computer Vision</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Lab 3: Graph & Pathfinding Engine -->
+                <article 
+                    onclick="openProjectModal('Algorithm & Graph Pathfinding Engine', 'DATA STRUCTURES & ALGORITHMS', 'Interactive pathfinding & sorting simulation engine demonstrating A*, Dijkstra, BFS/DFS, and O(n log n) sorting complexities in real time.', 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80', ['C++', 'JavaScript', 'Graph Theory', 'DSA'])"
+                    class="hud-frame zoom-target tilt-card group rounded-2xl bg-carbon border border-red-950/90 overflow-hidden hover:border-crimsonNeon transition-all shadow-xl reveal">
+                    <div class="zoom-container relative h-56 bg-voidBlack">
+                        <img 
+                            src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80" 
+                            alt="Algorithmic Source Code Display"
+                            class="zoom-img w-full h-full object-cover"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x500/0a0a0c/ff1e27?text=DSA+%2F%2F+ALGORITHMS';"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-carbon via-voidBlack/20 to-red-950/25 opacity-95"></div>
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-md bg-voidBlack/90 backdrop-blur-md border border-crimsonNeon/50 text-crimsonNeon font-mono text-[11px]">
+                            ALGO_LAB // 03
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-white group-hover:text-crimsonNeon transition-colors">Graph Pathfinding Engine</h3>
+                            <i class="fa-solid fa-crosshairs text-neutral-600 group-hover:text-crimsonNeon transition-colors"></i>
+                        </div>
+                        <p class="text-neutral-400 text-sm mt-2.5 line-clamp-2">
+                            Step-by-step visualization of Dijkstra, A*, and heuristic search algorithms on weighted grids.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-4 font-mono">
+                            <span class="text-[11px] px-2.5 py-1 rounded bg-voidBlack border border-red-950 text-red-400">C++ / JS</span>
+                            <span class="text-[11px] px-2.5 py-1 rounded bg-voidBlack border border-red-950 text-neutral-300">Algorithms</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Lab 4: Hardware & Microarchitecture -->
+                <article 
+                    onclick="openProjectModal('RISC-V & Assembly Pipeline Sim', 'COMPUTER ARCHITECTURE', 'Simulated a 5-stage pipelined processor architecture handling instruction fetch, decode, execute, memory access, and hazard forwarding.', 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80', ['C++', 'Assembly', 'Digital Logic', 'Architecture'])"
+                    class="hud-frame zoom-target tilt-card group rounded-2xl bg-carbon border border-red-950/90 overflow-hidden hover:border-crimsonNeon transition-all shadow-xl reveal">
+                    <div class="zoom-container relative h-56 bg-voidBlack">
+                        <img 
+                            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80" 
+                            alt="Microprocessor Silicon Circuitry"
+                            class="zoom-img w-full h-full object-cover"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x500/0a0a0c/ff1e27?text=HARDWARE+%2F%2F+SILICON';"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-carbon via-voidBlack/20 to-red-950/25 opacity-95"></div>
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-md bg-voidBlack/90 backdrop-blur-md border border-crimsonNeon/50 text-crimsonNeon font-mono text-[11px]">
+                            SYS_ARCH // 04
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-white group-hover:text-crimsonNeon transition-colors">CPU Pipeline Simulator</h3>
+                            <i class="fa-solid fa-crosshairs text-neutral-600 group-hover:text-crimsonNeon transition-colors"></i>
+                        </div>
+                        <p class="text-neutral-400 text-sm mt-2.5 line-clamp-2">
+                            Instruction-level CPU pipeline execution model with data hazard detection and register state logs.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-4 font-mono">
+                            <span class="text-[11px] px-2.5 py-1 rounded bg-voidBlack border border-red-950 text-red-400">Assembly</span>
+                            <span class="text-[11px] px-2.5 py-1 rounded bg-voidBlack border border-red-950 text-neutral-300">Hardware</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Lab 5: Distributed Server Infrastructure -->
+                <article 
+                    onclick="openProjectModal('Multi-Threaded Task Broker', 'OPERATING SYSTEMS // CONCURRENCY', 'Built a POSIX multi-threaded job queue in C++17 featuring mutex lock guards, condition variables, and graceful worker pool scaling.', 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80', ['C++17', 'POSIX Threads', 'Linux', 'OS'])"
+                    class="hud-frame zoom-target tilt-card group rounded-2xl bg-carbon border border-red-950/90 overflow-hidden hover:border-crimsonNeon transition-all shadow-xl reveal">
+                    <div class="zoom-container relative h-56 bg-voidBlack">
+                        <img 
+                            src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80" 
+                            alt="Server Rack Data Center Infrastructure"
+                            class="zoom-img w-full h-full object-cover"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x500/0a0a0c/ff1e27?text=SERVERS+%2F%2F+OS';"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-carbon via-voidBlack/20 to-red-950/25 opacity-95"></div>
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-md bg-voidBlack/90 backdrop-blur-md border border-crimsonNeon/50 text-crimsonNeon font-mono text-[11px]">
+                            KERNEL_OS // 05
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-white group-hover:text-crimsonNeon transition-colors">Threaded Task Broker</h3>
+                            <i class="fa-solid fa-crosshairs text-neutral-600 group-hover:text-crimsonNeon transition-colors"></i>
+                        </div>
+                        <p class="text-neutral-400 text-sm mt-2.5 line-clamp-2">
+                            Concurrent worker pool engineered in C++17 with thread synchronization and async task scheduling.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-4 font-mono">
+                            <span class="text-[11px] px-2.5 py-1 rounded bg-voidBlack border border-red-950 text-red-400">C++17</span>
+                            <span class="text-[11px] px-2.5 py-1 rounded bg-voidBlack border border-red-950 text-neutral-300">Concurrency</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Lab 6: AU E-9 Student Command Center -->
+                <article 
+                    onclick="openProjectModal('AU E-9 Campus Command Portal', 'FULL-STACK WEB ENGINEERING', 'A dark-mode student dashboard built for Air University E-9 students to track lab deadlines, calculate SGPA/CGPA, and organize tech society events.', 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80', ['React', 'Tailwind CSS', 'Node.js', 'PostgreSQL'])"
+                    class="hud-frame zoom-target tilt-card group rounded-2xl bg-carbon border border-red-950/90 overflow-hidden hover:border-crimsonNeon transition-all shadow-xl reveal">
+                    <div class="zoom-container relative h-56 bg-voidBlack">
+                        <img 
+                            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=80" 
+                            alt="Telemetry Analytics Dashboard Interface"
+                            class="zoom-img w-full h-full object-cover"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x500/0a0a0c/ff1e27?text=AU+E9+%2F%2F+PORTAL';"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-carbon via-voidBlack/20 to-red-950/25 opacity-95"></div>
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-md bg-voidBlack/90 backdrop-blur-md border border-crimsonNeon/50 text-crimsonNeon font-mono text-[11px]">
+                            AU_E9_HUB // 06
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xl font-bold text-white group-hover:text-crimsonNeon transition-colors">AU E-9 Campus Portal</h3>
+                            <i class="fa-solid fa-crosshairs text-neutral-600 group-hover:text-crimsonNeon transition-colors"></i>
+                        </div>
+                        <p class="text-neutral-400 text-sm mt-2.5 line-clamp-2">
+                            Unified student utility dashboard featuring SGPA analytics, lab schedules, and society feeds.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mt-4 font-mono">
+                            <span class="text-[11px] px-2.5 py-1 rounded bg-voidBlack border border-red-950 text-red-400">Full-Stack</span>
+                            <span class="text-[11px] px-2.5 py-1 rounded bg-voidBlack border border-red-950 text-neutral-300">SQL</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         04. ENCRYPTED UPLINK / CONTACT SECTION
+         ========================================================= -->
+    <section id="contact" class="py-24 relative border-t border-red-950/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Uplink Details -->
+                <div class="lg:col-span-5 space-y-6 reveal">
+                    <span class="text-xs font-mono uppercase tracking-widest text-crimsonNeon">04 // ENCRYPTED_UPLINK</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white">Establish Direct Connection</h2>
+                    <p class="text-neutral-400 leading-relaxed">
+                        Available for software engineering internships, CTF &amp; hackathon teams at Air University Islamabad, or open-source collaborations.
+                    </p>
+
+                    <!-- One-Click Copy University Email -->
+                    <div class="p-4 rounded-xl bg-carbon border border-red-950/90 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3 overflow-hidden">
+                            <div class="w-10 h-10 rounded-lg bg-crimsonNeon/10 border border-crimsonNeon/40 text-crimsonNeon flex items-center justify-center shrink-0">
+                                <i class="fa-regular fa-envelope"></i>
+                            </div>
+                            <span id="email-text" class="font-mono text-xs sm:text-sm text-neutral-200 truncate">cs.student@students.au.edu.pk</span>
+                        </div>
+                        <button onclick="copyEmail()" class="interactive-target px-3.5 py-2 rounded-lg bg-voidBlack hover:bg-crimsonNeon hover:text-voidBlack border border-red-900/80 text-crimsonNeon text-xs font-mono font-bold transition-all shrink-0">
+                            <i class="fa-regular fa-copy mr-1"></i> COPY
+                        </button>
+                    </div>
+
+                    <!-- Campus Coordinates Card -->
+                    <div class="p-4 rounded-xl bg-carbon/70 border border-red-950/80 flex items-center gap-3.5">
+                        <div class="w-10 h-10 rounded-lg bg-crimsonNeon/10 border border-crimsonNeon/40 text-crimsonNeon flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-location-crosshairs"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm font-bold text-white font-mono">AIR UNIVERSITY // SECTOR E-9</p>
+                            <p class="text-xs text-neutral-400">Main Campus, Service Road E-9 / E-8, Islamabad</p>
+                        </div>
+                    </div>
+
+                    <!-- Social Nodes -->
+                    <div class="flex items-center gap-3 pt-2">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="interactive-target w-12 h-12 rounded-xl bg-carbon border border-red-950 hover:border-crimsonNeon hover:text-crimsonNeon flex items-center justify-center text-neutral-300 text-xl transition-all">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="interactive-target w-12 h-12 rounded-xl bg-carbon border border-red-950 hover:border-crimsonNeon hover:text-crimsonNeon flex items-center justify-center text-neutral-300 text-xl transition-all">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="interactive-target w-12 h-12 rounded-xl bg-carbon border border-red-950 hover:border-crimsonNeon hover:text-crimsonNeon flex items-center justify-center text-neutral-300 text-xl transition-all">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Transmission Form -->
+                <div class="lg:col-span-7 reveal">
+                    <form id="contact-form" class="hud-frame p-7 sm:p-9 rounded-2xl bg-carbon/90 border border-red-950/90 shadow-[0_0_40px_rgba(255,30,39,0.08)] space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" class="block text-xs font-mono text-crimsonNeon uppercase mb-2">// SENDER_ID</label>
+                                <input type="text" id="name" required placeholder="Usman Tariq" class="interactive-target w-full px-4 py-3 rounded-xl bg-voidBlack border border-red-950 text-neutral-100 placeholder-neutral-600 font-mono text-sm focus:outline-none focus:border-crimsonNeon transition-colors">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-xs font-mono text-crimsonNeon uppercase mb-2">// RETURN_ADDRESS</label>
+                                <input type="email" id="email" required placeholder="usman@domain.com" class="interactive-target w-full px-4 py-3 rounded-xl bg-voidBlack border border-red-950 text-neutral-100 placeholder-neutral-600 font-mono text-sm focus:outline-none focus:border-crimsonNeon transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="subject" class="block text-xs font-mono text-crimsonNeon uppercase mb-2">// PACKET_HEADER</label>
+                            <input type="text" id="subject" required placeholder="Internship / Hackathon Team / Inquiry" class="interactive-target w-full px-4 py-3 rounded-xl bg-voidBlack border border-red-950 text-neutral-100 placeholder-neutral-600 font-mono text-sm focus:outline-none focus:border-crimsonNeon transition-colors">
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-xs font-mono text-crimsonNeon uppercase mb-2">// PAYLOAD_DATA</label>
+                            <textarea id="message" rows="4" required placeholder="Enter encrypted message payload..." class="interactive-target w-full px-4 py-3 rounded-xl bg-voidBlack border border-red-950 text-neutral-100 placeholder-neutral-600 font-mono text-sm focus:outline-none focus:border-crimsonNeon transition-colors resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="interactive-target w-full py-4 rounded-xl bg-crimsonNeon text-voidBlack font-mono font-extrabold text-sm sm:text-base tracking-wider shadow-[0_0_25px_rgba(255,30,39,0.35)] hover:bg-red-500 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2.5">
+                            <span>[ TRANSMIT_PACKET ]</span>
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-8 border-t border-red-950/70 bg-voidBlack text-center text-xs text-neutral-500 font-mono">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 [Your Name] // BSCS AIR UNIVERSITY ISLAMABAD (E-9)</p>
+            <p class="text-red-900">SYS_STATUS: SECURE // ALL_SYSTEMS_NOMINAL</p>
+        </div>
+    </footer>
+
+    <!-- LAB / PROJECT INSPECTION MODAL -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-voidBlack/90 backdrop-blur-md">
+        <div class="hud-frame relative w-full max-w-2xl rounded-2xl bg-carbon border border-crimsonNeon/60 overflow-hidden shadow-[0_0_50px_rgba(255,30,39,0.25)]">
+            <button onclick="closeProjectModal()" aria-label="Close Modal" class="interactive-target absolute top-4 right-4 z-10 w-10 h-10 rounded-lg bg-voidBlack/90 text-neutral-200 hover:text-crimsonNeon hover:border-crimsonNeon flex items-center justify-center border border-red-900">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="h-64 sm:h-72 bg-voidBlack overflow-hidden border-b border-red-950">
+                <img id="modal-img" src="" alt="Project Telemetry Preview" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 sm:p-8 space-y-4">
+                <span id="modal-category" class="text-xs font-mono text-crimsonNeon uppercase tracking-widest"></span>
+                <h3 id="modal-title" class="text-2xl font-bold text-white"></h3>
+                <p id="modal-desc" class="text-neutral-300 text-sm sm:text-base leading-relaxed"></p>
+                <div id="modal-tags" class="flex flex-wrap gap-2 pt-2 font-mono"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         INTERACTIVE HACKER PORTFOLIO ENGINE (JAVASCRIPT)
+         ========================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* =========================================================
+               1. SUBTLE CRIMSON BINARY MATRIX RAIN CANVAS
+               ========================================================= */
+            const canvas = document.getElementById('matrix-canvas');
+            const ctx = canvas.getContext('2d');
+
+            function resizeMatrix() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resizeMatrix();
+            window.addEventListener('resize', resizeMatrix);
+
+            const chars = '0101011001ABCDEF<>/{}[]#$';
+            const fontSize = 14;
+            let columns = Math.floor(canvas.width / fontSize);
+            let drops = Array(columns).fill(1);
+
+            window.addEventListener('resize', () => {
+                columns = Math.floor(canvas.width / fontSize);
+                drops = Array(columns).fill(1);
+            });
+
+            function drawMatrix() {
+                ctx.fillStyle = 'rgba(5, 5, 5, 0.08)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                ctx.fillStyle = '#ff1e27';
+                ctx.font = `${fontSize}px "JetBrains Mono", monospace`;
+
+                for (let i = 0; i < drops.length; i++) {
+                    const text = chars[Math.floor(Math.random() * chars.length)];
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                        drops[i] = 0;
+                    }
+                    drops[i]++;
+                }
+            }
+            setInterval(drawMatrix, 55);
+
+            /* =========================================================
+               2. CUSTOM CRIMSON TARGETING RETICLE & [+ ZOOM] CURSOR
+               ========================================================= */
+            const cursorDot = document.getElementById('cursor-dot');
+            const cursorRing = document.getElementById('cursor-ring');
+
+            let mouseX = window.innerWidth / 2;
+            let mouseY = window.innerHeight / 2;
+            let ringX = mouseX;
+            let ringY = mouseY;
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                cursorDot.style.left = `${mouseX}px`;
+                cursorDot.style.top = `${mouseY}px`;
+            });
+
+            function animateCursor() {
+                ringX += (mouseX - ringX) * 0.18;
+                ringY += (mouseY - ringY) * 0.18;
+                cursorRing.style.left = `${ringX}px`;
+                cursorRing.style.top = `${ringY}px`;
+                requestAnimationFrame(animateCursor);
+            }
+            animateCursor();
+
+            const interactiveElements = document.querySelectorAll('.interactive-target, a, button, input, textarea');
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', () => cursorRing.classList.add('cursor-hover'));
+                el.addEventListener('mouseleave', () => cursorRing.classList.remove('cursor-hover'));
+            });
+
+            const zoomElements = document.querySelectorAll('.zoom-target');
+            zoomElements.forEach(el => {
+                el.addEventListener('mouseenter', () => cursorRing.classList.add('cursor-zoom'));
+                el.addEventListener('mouseleave', () => cursorRing.classList.remove('cursor-zoom'));
+            });
+
+            /* =========================================================
+               3. 3D PERSPECTIVE TILT EFFECT ON CARDS & PORTRAIT
+               ========================================================= */
+            const tiltCards = document.querySelectorAll('.tilt-card');
+            tiltCards.forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = e.clientX - rect.left;
+                    const y = e.clientY - rect.top;
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+
+                    const rotateX = ((y - centerY) / centerY) * -6;
+                    const rotateY = ((x - centerX) / centerX) * 6;
+
+                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                });
+            });
+
+            /* =========================================================
+               4. AUTOMATED TYPEWRITER + INTERACTIVE BASH SHELL
+               ========================================================= */
+            const phrases = [
+                'C++ Systems & Data Structures',
+                'Network Security & Packet Analysis',
+                'Full-Stack Web Engineering',
+                'BSCS @ Air University E-9, Islamabad'
+            ];
+            const typedOutput = document.getElementById('typed-output');
+            let phraseIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+
+            function typeLoop() {
+                const currentPhrase = phrases[phraseIndex];
+                if (isDeleting) {
+                    typedOutput.textContent = currentPhrase.substring(0, charIndex - 1);
+                    charIndex--;
+                } else {
+                    typedOutput.textContent = currentPhrase.substring(0, charIndex + 1);
+                    charIndex++;
+                }
+
+                let speed = isDeleting ? 35 : 65;
+
+                if (!isDeleting && charIndex === currentPhrase.length) {
+                    speed = 1800;
+                    isDeleting = true;
+                } else if (isDeleting && charIndex === 0) {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    speed = 350;
+                }
+
+                setTimeout(typeLoop, speed);
+            }
+            typeLoop();
+
+            // Interactive Bash Shell Command Handler
+            const terminalForm = document.getElementById('terminal-form');
+            const terminalInput = document.getElementById('terminal-input');
+            const terminalHistory = document.getElementById('user-terminal-history');
+            const terminalBody = document.getElementById('terminal-body');
+
+            const commandResponses = {
+                help: 'Available commands: whoami, skills, campus, clear',
+                whoami: 'BS Computer Science Student @ Air University, Sector E-9, Islamabad.',
+                skills: 'C++ / STL | Python | Linux | Network Security | React | SQL',
+                campus: 'Air University Main Campus, Service Road E-9/E-8, Islamabad (Foothills of Margalla).'
+            };
+
+            terminalForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const rawCmd = terminalInput.value.trim();
+                const cmd = rawCmd.toLowerCase();
+                if (!cmd) return;
+
+                if (cmd === 'clear') {
+                    terminalHistory.innerHTML = '';
+                    terminalInput.value = '';
+                    return;
+                }
+
+                const entry = document.createElement('div');
+                entry.className = 'text-xs space-y-0.5';
+                const reply = commandResponses[cmd] || `bash: ${rawCmd}: command not found (try 'help')`;
+                entry.innerHTML = `
+                    <div><span class="text-crimsonNeon">guest@au-e9:~$</span> <span class="text-neutral-200">${rawCmd}</span></div>
+                    <div class="text-neutral-400 pl-3">${reply}</div>
+                `;
+                terminalHistory.appendChild(entry);
+                terminalInput.value = '';
+                terminalBody.scrollTop = terminalBody.scrollHeight;
+            });
+
+            /* =========================================================
+               5. SCROLL REVEAL OBSERVER
+               ========================================================= */
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            /* =========================================================
+               6. INTERACTIVE SKILL ARSENAL FILTER
+               ========================================================= */
+            const filterBtns = document.querySelectorAll('.skill-filter-btn');
+            const skillCards = document.querySelectorAll('.skill-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-crimsonNeon', 'text-voidBlack', 'font-bold');
+                        b.classList.add('bg-carbon', 'text-neutral-300', 'border', 'border-red-950');
+                    });
+                    btn.classList.add('bg-crimsonNeon', 'text-voidBlack', 'font-bold');
+                    btn.classList.remove('bg-carbon', 'text-neutral-300', 'border', 'border-red-950');
+
+                    const filter = btn.getAttribute('data-filter');
+                    skillCards.forEach(card => {
+                        const categories = card.getAttribute('data-category');
+                        if (filter === 'all' || categories.includes(filter)) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            /* =========================================================
+               7. MOBILE MENU & ENCRYPTED FORM SUBMISSION
+               ========================================================= */
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const senderName = document.getElementById('name').value.trim();
+                showToast(`[ACK] Packet received from ${senderName || 'HOST'}. Uplink closed.`);
+                contactForm.reset();
+            });
+        });
+
+        /* =========================================================
+           8. HELPER FUNCTIONS: CLIPBOARD, TOAST & PROJECT MODAL
+           ========================================================= */
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'px-5 py-3.5 rounded-xl bg-carbon/95 border border-crimsonNeon/70 text-neutral-100 font-mono text-xs shadow-[0_0_25px_rgba(255,30,39,0.25)] flex items-center gap-3 backdrop-blur-md transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `<i class="fa-solid fa-shield-halved text-crimsonNeon text-base"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function copyEmail() {
+            const emailText = document.getElementById('email-text').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast('[COPIED] University uplink address copied to clipboard.');
+            } catch (err) {
+                showToast('ADDRESS: ' + emailText);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function openProjectModal(title, category, desc, imgSrc, tags) {
+            const modal = document.getElementById('project-modal');
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-category').textContent = category;
+            document.getElementById('modal-desc').textContent = desc;
+            document.getElementById('modal-img').src = imgSrc;
+
+            const tagsContainer = document.getElementById('modal-tags');
+            tagsContainer.innerHTML = '';
+            tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = 'px-3 py-1 rounded-md bg-voidBlack border border-red-900/80 text-crimsonNeon font-mono text-xs';
+                span.textContent = tag;
+                tagsContainer.appendChild(span);
+            });
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('project-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'project-modal') closeProjectModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeProjectModal();
+        });
+    </script>
+</body>
+</html>
