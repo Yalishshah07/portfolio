@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISSUE #01 // BSCS AIR UNIVERSITY E-9 — Comic Editorial Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Anton, Archivo Black, Space Grotesk & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        comic: ['Anton', 'Archivo Black', 'sans-serif'],
+                        display: ['Archivo Black', 'sans-serif'],
+                        sans: ['Space Grotesk', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        paper: '#F6F4F1',
+                        paperAlt: '#ECE8E1',
+                        ink: '#0A0A0C',
+                        comicRed: '#FF2A3C',
+                        comicBlue: '#2A4FFB',
+                        comicYellow: '#FFD60A',
+                    },
+                    boxShadow: {
+                        'comic': '6px 6px 0px #0A0A0C',
+                        'comic-lg': '10px 10px 0px #0A0A0C',
+                        'comic-sm': '3px 3px 0px #0A0A0C',
+                        'comic-red': '6px 6px 0px #FF2A3C',
+                        'comic-blue': '6px 6px 0px #2A4FFB',
+                        'comic-white': '6px 6px 0px #F6F4F1',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+           COMIC BOOK / GRAPHIC NOVEL EDITORIAL STYLES (DIEGOGOMES INSPIRED)
+           ========================================================= */
+        :root {
+            --paper: #F6F4F1;
+            --ink: #0A0A0C;
+            --red: #FF2A3C;
+            --blue: #2A4FFB;
+            --yellow: #FFD60A;
+        }
+
+        body {
+            background-color: var(--paper);
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+
+        @media (pointer: fine) {
+            body, a, button, input, textarea {
+                cursor: none !important;
+            }
+        }
+
+        /* Halftone Dot Patterns */
+        .halftone-light {
+            background-image: radial-gradient(#0A0A0C 1.25px, transparent 1.25px);
+            background-size: 10px 10px;
+        }
+
+        .halftone-subtle {
+            background-image: radial-gradient(rgba(10, 10, 12, 0.14) 1.2px, transparent 1.2px);
+            background-size: 14px 14px;
+        }
+
+        .halftone-dark {
+            background-image: radial-gradient(rgba(246, 244, 241, 0.14) 1.2px, transparent 1.2px);
+            background-size: 14px 14px;
+        }
+
+        /* Comic Panel Borders & Hard Tactile Push */
+        .comic-panel {
+            border: 3px solid #0A0A0C;
+            box-shadow: 7px 7px 0px #0A0A0C;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .comic-panel:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 10px 10px 0px #0A0A0C;
+        }
+
+        .comic-btn {
+            border: 2.5px solid #0A0A0C;
+            box-shadow: 4px 4px 0px #0A0A0C;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+        .comic-btn:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px #0A0A0C;
+        }
+        .comic-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #0A0A0C;
+        }
+
+        /* Smooth Hover Image Zoom Inside Comic Frames */
+        .zoom-frame {
+            overflow: hidden;
+        }
+        .zoom-photo {
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+        }
+        .zoom-frame:hover .zoom-photo {
+            transform: scale(1.1);
+            filter: contrast(1.06);
+        }
+
+        /* Custom Kinetic Comic Cursor Badge */
+        #comic-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 18px;
+            height: 18px;
+            background-color: #FF2A3C;
+            border: 2.5px solid #0A0A0C;
+            border-radius: 999px;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 2px 2px 0px #0A0A0C;
+            transition: width 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                        height 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-radius 0.22s ease,
+                        background-color 0.2s ease,
+                        padding 0.2s ease;
+        }
+
+        #comic-cursor-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            color: #0A0A0C;
+            white-space: nowrap;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.15s ease, transform 0.15s ease;
+        }
+
+        #comic-cursor.cursor-active {
+            width: 34px;
+            height: 34px;
+            background-color: #FFD60A;
+        }
+
+        #comic-cursor.cursor-badge {
+            width: auto;
+            min-width: 88px;
+            height: 34px;
+            padding: 0 12px;
+            border-radius: 6px;
+            background-color: #FFD60A;
+            box-shadow: 4px 4px 0px #0A0A0C;
+        }
+
+        #comic-cursor.cursor-badge #comic-cursor-text {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        @media (pointer: coarse) {
+            #comic-cursor {
+                display: none !important;
+            }
+        }
+
+        /* Infinite Kinetic Comic Marquee */
+        @keyframes marquee-scroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll 24s linear infinite;
+        }
+        .animate-marquee:hover {
+            animation-play-state: paused;
+        }
+
+        /* Scroll Reveal Animation */
+        .panel-reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .panel-reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Comic Speech Bubble Pointer */
+        .speech-tail::after {
+            content: '';
+            position: absolute;
+            bottom: -14px;
+            left: 26px;
+            border-width: 14px 14px 0 0;
+            border-style: solid;
+            border-color: #0A0A0C transparent transparent transparent;
+        }
+        .speech-tail::before {
+            content: '';
+            position: absolute;
+            bottom: -9px;
+            left: 28px;
+            z-index: 1;
+            border-width: 10px 10px 0 0;
+            border-style: solid;
+            border-color: #FFD60A transparent transparent transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F6F4F1;
+            border-left: 2px solid #0A0A0C;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #0A0A0C;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FF2A3C;
+        }
+    </style>
+</head>
+<body class="bg-paper text-ink antialiased selection:bg-comicYellow selection:text-ink">
+
+    <!-- Custom Kinetic Comic Cursor -->
+    <div id="comic-cursor">
+        <span id="comic-cursor-text">ZOOM +</span>
+    </div>
+
+    <!-- Comic Burst Toast Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- =========================================================
+         SKIPPABLE COMIC ISSUE SPLASH INTRO (DIEGOGOMES STYLE)
+         ========================================================= -->
+    <div id="comic-intro" class="fixed inset-0 z-50 bg-ink text-paper flex flex-col justify-between p-6 sm:p-10 transition-transform duration-700 ease-in-out">
+        <div class="flex items-center justify-between font-mono text-xs sm:text-sm tracking-wider">
+            <span class="px-3 py-1 bg-comicRed text-ink font-bold border-2 border-paper">ISSUE #01 // 2026</span>
+            <span>AIR UNIVERSITY • SECTOR E-9, ISLAMABAD</span>
+        </div>
+
+        <div class="my-auto max-w-5xl mx-auto text-center space-y-5">
+            <p class="font-mono text-xs sm:text-sm uppercase tracking-[0.25em] text-comicYellow">
+                LOADING STORYBOARD FRAMES // BS COMPUTER SCIENCE
+            </p>
+            <h2 class="font-comic text-6xl sm:text-8xl md:text-9xl uppercase leading-[0.88] tracking-tight text-paper">
+                HELLO<span class="text-comicRed">.</span><br>
+                <span class="text-comicYellow">ISSUE #01</span>
+            </h2>
+            <div class="max-w-md mx-auto pt-4">
+                <div class="w-full h-4 bg-paper/15 border-2 border-paper p-0.5">
+                    <div id="intro-bar" class="h-full bg-comicRed transition-all duration-150" style="width: 15%"></div>
+                </div>
+                <div class="flex justify-between font-mono text-[11px] text-paper/75 mt-2">
+                    <span>RENDERING INK &amp; ALGORITHMS...</span>
+                    <span id="intro-percent">15%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-between">
+            <span class="font-mono text-xs text-paper/60 hidden sm:inline">33.7145° N, 73.0247° E — ISLAMABAD</span>
+            <button onclick="dismissIntro()" data-cursor="ENTER!" class="comic-btn ml-auto px-5 py-2.5 bg-comicYellow text-ink font-mono font-extrabold text-xs sm:text-sm uppercase tracking-wider border-paper">
+                ENTER ISSUE #01 &rarr;
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         FIXED COMIC-DIRECTOR TOP HUD BAR (LIVE CHAPTER & TIMECODE)
+         ========================================================= -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-paper/95 backdrop-blur-md border-b-[3px] border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4">
+            <!-- Left: Issue Brand + Live Chapter Indicator -->
+            <div class="flex items-center gap-3 sm:gap-5">
+                <a href="#ch-hero" data-cursor="TOP ↑" class="flex items-center gap-2 font-comic text-xl sm:text-2xl tracking-wide uppercase text-ink hover:text-comicRed transition-colors">
+                    <span class="px-2 py-0.5 bg-ink text-paper text-sm font-mono font-bold">AU//E9</span>
+                    <span>BSCS.FOLIO</span>
+                </a>
+
+                <div class="hidden md:flex items-center gap-2 px-3 py-1 bg-paperAlt border-2 border-ink font-mono text-xs font-bold">
+                    <span class="w-2 h-2 rounded-full bg-comicRed animate-ping"></span>
+                    <span id="hud-chapter">CH. 01 / 06 — COVER</span>
+                </div>
+            </div>
+
+            <!-- Center: Live Timecode & Islamabad Coordinates -->
+            <div class="hidden lg:flex items-center gap-4 font-mono text-xs font-bold text-ink/80">
+                <span>ISB 33.71°N 73.03°E</span>
+                <span class="text-comicRed">//</span>
+                <span id="hud-timecode" class="px-2.5 py-0.5 bg-ink text-comicYellow">00:00:00:00</span>
+            </div>
+
+            <!-- Right: Quick Chapter Links & Index Drawer Trigger -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <nav class="hidden md:flex items-center gap-4 font-mono text-xs font-bold uppercase mr-2">
+                    <a href="#ch-work" class="hover:text-comicRed transition-colors">02.WORK</a>
+                    <a href="#ch-manifesto" class="hover:text-comicRed transition-colors">03.CODE_LAW</a>
+                    <a href="#ch-stack" class="hover:text-comicRed transition-colors">04.STACK</a>
+                    <a href="#ch-origin" class="hover:text-comicRed transition-colors">05.ORIGIN</a>
+                </nav>
+                <a href="#ch-contact" data-cursor="PING!" class="comic-btn px-3.5 py-1.5 bg-comicRed text-paper font-mono font-bold text-xs uppercase">
+                    CONTACT
+                </a>
+                <button id="index-toggle-btn" data-cursor="INDEX" aria-label="Open Comic Chapter Index" class="comic-btn px-3 py-1.5 bg-comicYellow text-ink font-mono font-extrabold text-xs uppercase flex items-center gap-1.5">
+                    <span>INDEX</span>
+                    <i class="fa-solid fa-layer-group"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- FULLSCREEN COMIC CHAPTER INDEX DRAWER -->
+    <div id="index-drawer" class="fixed inset-0 z-50 hidden bg-ink/95 text-paper p-6 sm:p-12 overflow-y-auto">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex items-center justify-between border-b-2 border-paper/20 pb-5 mb-8">
+                <span class="font-mono text-xs sm:text-sm text-comicYellow uppercase tracking-widest">ISSUE #01 // TABLE OF CHAPTERS</span>
+                <button id="index-close-btn" data-cursor="CLOSE" class="comic-btn px-4 py-2 bg-comicRed text-paper font-mono font-bold text-xs uppercase border-paper">
+                    CLOSE [ESC] &times;
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <a href="#ch-hero" class="index-link group p-5 border-2 border-paper/30 hover:border-comicYellow hover:bg-paper/5 transition-all flex items-baseline justify-between">
+                    <div>
+                        <span class="font-mono text-xs text-comicRed block">CHAPTER 01</span>
+                        <span class="font-comic text-3xl sm:text-4xl uppercase tracking-wide group-hover:text-comicYellow">THE COVER &amp; PORTRAIT</span>
+                    </div>
+                    <span class="font-mono text-xs">P.01 &rarr;</span>
+                </a>
+
+                <a href="#ch-work" class="index-link group p-5 border-2 border-paper/30 hover:border-comicYellow hover:bg-paper/5 transition-all flex items-baseline justify-between">
+                    <div>
+                        <span class="font-mono text-xs text-comicRed block">CHAPTER 02</span>
+                        <span class="font-comic text-3xl sm:text-4xl uppercase tracking-wide group-hover:text-comicYellow">SELECTED LABS (FIG. 01–04)</span>
+                    </div>
+                    <span class="font-mono text-xs">P.02 &rarr;</span>
+                </a>
+
+                <a href="#ch-manifesto" class="index-link group p-5 border-2 border-paper/30 hover:border-comicYellow hover:bg-paper/5 transition-all flex items-baseline justify-between">
+                    <div>
+                        <span class="font-mono text-xs text-comicRed block">CHAPTER 03</span>
+                        <span class="font-comic text-3xl sm:text-4xl uppercase tracking-wide group-hover:text-comicYellow">ENGINEERING MANIFESTO</span>
+                    </div>
+                    <span class="font-mono text-xs">P.03 &rarr;</span>
+                </a>
+
+                <a href="#ch-stack" class="index-link group p-5 border-2 border-paper/30 hover:border-comicYellow hover:bg-paper/5 transition-all flex items-baseline justify-between">
+                    <div>
+                        <span class="font-mono text-xs text-comicRed block">CHAPTER 04</span>
+                        <span class="font-comic text-3xl sm:text-4xl uppercase tracking-wide group-hover:text-comicYellow">CS DISCIPLINES &amp; STACK</span>
+                    </div>
+                    <span class="font-mono text-xs">P.04 &rarr;</span>
+                </a>
+
+                <a href="#ch-origin" class="index-link group p-5 border-2 border-paper/30 hover:border-comicYellow hover:bg-paper/5 transition-all flex items-baseline justify-between">
+                    <div>
+                        <span class="font-mono text-xs text-comicRed block">CHAPTER 05</span>
+                        <span class="font-comic text-3xl sm:text-4xl uppercase tracking-wide group-hover:text-comicYellow">ORIGIN // AIR UNI E-9</span>
+                    </div>
+                    <span class="font-mono text-xs">P.05 &rarr;</span>
+                </a>
+
+                <a href="#ch-contact" class="index-link group p-5 border-2 border-paper/30 hover:border-comicYellow hover:bg-paper/5 transition-all flex items-baseline justify-between">
+                    <div>
+                        <span class="font-mono text-xs text-comicRed block">CHAPTER 06</span>
+                        <span class="font-comic text-3xl sm:text-4xl uppercase tracking-wide group-hover:text-comicYellow">NEXT FRAME: YOURS</span>
+                    </div>
+                    <span class="font-mono text-xs">P.06 &rarr;</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         CHAPTER 01: COVER SPLASH & PORTRAIT COMIC PANEL
+         ========================================================= -->
+    <section id="ch-hero" data-chapter="CH. 01 / 06 — COVER" class="pt-24 sm:pt-28 pb-16 sm:pb-24 halftone-subtle border-b-[4px] border-ink relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Editorial Top Strip Metadata -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-8 border-b-2 border-ink font-mono text-xs font-bold uppercase">
+                <span class="px-2.5 py-1 bg-comicYellow border-2 border-ink">VOL. 2026 // SECTOR E-9, ISLAMABAD</span>
+                <span>FACULTY OF COMPUTING &amp; AI — AIR UNIVERSITY</span>
+                <span class="hidden sm:inline">PRICE: 0x00 FREE_EDITION</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Left 7 Cols: Bold Kinetic Comic Typography & Speech Callout -->
+                <div class="lg:col-span-7 space-y-6 panel-reveal visible">
+                    <!-- Comic Speech Bubble -->
+                    <div class="relative inline-block px-4 py-2 bg-comicYellow border-[2.5px] border-ink shadow-comic-sm speech-tail mb-2">
+                        <p class="font-mono text-xs sm:text-sm font-extrabold uppercase tracking-wide">
+                            &ldquo;FROM MARGALLA FOOTHILLS TO PRODUCTION CODE!&rdquo;
+                        </p>
+                    </div>
+
+                    <h1 class="font-comic text-6xl sm:text-8xl xl:text-[106px] uppercase leading-[0.88] tracking-tight text-ink">
+                        I'M A <span class="text-comicRed underline decoration-ink decoration-[5px] underline-offset-8">CS</span><br>
+                        <span class="inline-block bg-ink text-paper px-3 py-1 mt-2 shadow-comic-red">SYSTEMS</span><br>
+                        BUILDER<span class="text-comicBlue">.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-xl font-medium text-ink/85 max-w-2xl leading-relaxed pt-2">
+                        Hi, I'm <strong class="bg-comicYellow px-1.5 border border-ink font-bold">Yalish Shah</strong> — a <strong class="underline decoration-comicRed decoration-2">BS Computer Science</strong> undergraduate at <strong class="font-bold">Air University (Sector E-9, Islamabad)</strong>. I engineer C++ algorithms, AI vision pipelines, and high-craft interactive software.
+                    </p>
+
+                    <!-- Comic Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#ch-work" data-cursor="READ WORK →" class="comic-btn px-7 py-4 bg-comicRed text-paper font-comic text-xl sm:text-2xl tracking-wider uppercase flex items-center gap-3">
+                            <span>EXPLORE CASE PANELS</span>
+                            <i class="fa-solid fa-arrow-down-right text-base"></i>
+                        </a>
+                        <a href="#ch-origin" data-cursor="ORIGIN STORY" class="comic-btn px-6 py-4 bg-paper text-ink font-mono font-extrabold text-xs sm:text-sm uppercase">
+                            05 // AIR UNI DOSSIER
+                        </a>
+                    </div>
+
+                    <!-- Mini Telemetry Strip -->
+                    <div class="grid grid-cols-3 gap-3 pt-4 max-w-xl">
+                        <div class="p-3 bg-paper border-2 border-ink shadow-comic-sm">
+                            <span class="font-mono text-[10px] text-ink/60 block">CAMPUS</span>
+                            <span class="font-comic text-lg sm:text-xl tracking-wide">AU E-9 ISB</span>
+                        </div>
+                        <div class="p-3 bg-paper border-2 border-ink shadow-comic-sm">
+                            <span class="font-mono text-[10px] text-ink/60 block">MAJOR</span>
+                            <span class="font-comic text-lg sm:text-xl tracking-wide text-comicRed">BSCS DEGREE</span>
+                        </div>
+                        <div class="p-3 bg-paper border-2 border-ink shadow-comic-sm">
+                            <span class="font-mono text-[10px] text-ink/60 block">FOCUS</span>
+                            <span class="font-comic text-lg sm:text-xl tracking-wide text-comicBlue">AI &amp; SYSTEMS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right 5 Cols: Heavy-Inked Portrait Comic Panel (User's Uploaded Image) -->
+                <div class="lg:col-span-5 flex justify-center panel-reveal visible">
+                    <div data-cursor="ZOOM +" class="comic-panel bg-paper p-3 sm:p-4 w-full max-w-[410px] relative">
+                        <!-- Top Comic Figure Header (DiegoGomes FIG. 00 Style) -->
+                        <div class="flex items-center justify-between pb-2.5 mb-2.5 border-b-2 border-ink font-mono text-[11px] font-extrabold">
+                            <span class="bg-ink text-paper px-2 py-0.5">FIG. 00 — PROTAGONIST</span>
+                            <span class="text-comicRed">W 410 &times; H 540</span>
+                        </div>
+
+                        <!-- Zoomable Portrait Viewport -->
+                        <div class="zoom-frame relative aspect-[3/4] border-[3px] border-ink bg-ink">
+                            <img 
+                                src="img.jpeg" 
+                                alt="BS Computer Science Student at Air University Islamabad with Margalla Hills"
+                                class="zoom-photo w-full h-full object-cover object-center"
+                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80';"
+                            >
+                            <!-- Comic Caption Box Inside Bottom of Frame -->
+                            <div class="absolute bottom-3 left-3 right-3 bg-comicYellow border-[2.5px] border-ink p-2.5 shadow-comic-sm">
+                                <p class="font-mono text-[10px] font-extrabold uppercase text-ink leading-tight">
+                                    LOC: ISLAMABAD, PK // MARGALLA BACKDROP
+                                </p>
+                                <p class="font-comic text-base sm:text-lg uppercase tracking-wide text-ink mt-0.5">
+                                    AIR UNIVERSITY BSCS UNDERGRAD
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Comic Panel Footer -->
+                        <div class="flex items-center justify-between pt-2.5 mt-2.5 border-t-2 border-ink font-mono text-[10px] font-bold">
+                            <span>HOVER TO ZOOM LENS</span>
+                            <span class="px-2 py-0.5 bg-comicBlue text-paper">ISSUE #01</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 02: SELECTED WORK / CS CASE PANELS (FIG. 01 – 04)
+         ========================================================= -->
+    <section id="ch-work" data-chapter="CH. 02 / 06 — SELECTED WORK" class="py-20 sm:py-28 bg-paper border-b-[4px] border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-14 border-b-[3px] border-ink panel-reveal">
+                <div>
+                    <span class="inline-block px-3 py-1 bg-comicRed text-paper font-mono text-xs font-extrabold uppercase border-2 border-ink shadow-comic-sm mb-3">
+                        CHAPTER 02 // CASE STUDIES
+                    </span>
+                    <h2 class="font-comic text-5xl sm:text-7xl uppercase leading-[0.9] tracking-tight">
+                        SELECTED LABS<span class="text-comicRed">.</span>
+                    </h2>
+                </div>
+                <p class="font-mono text-xs sm:text-sm font-bold max-w-md text-ink/80">
+                    01 / 04 — CLICK ANY COMIC PANEL TO INSPECT ARCHITECTURE, CODE METRICS &amp; INTERACTIVE WIREFRAME SLIDER.
+                </p>
+            </div>
+
+            <!-- 2x2 Editorial Comic Storyboard Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+
+                <!-- PANEL 01 / 04: Neural Vision & AI Lab -->
+                <article 
+                    onclick="openCaseModal('Neural Vision Classifier', 'FIG. 01 // AI & DEEP LEARNING', '01 / 04', 'Built a Convolutional Neural Network (CNN) in Python & PyTorch capable of real-time multi-class image recognition and campus security anomaly tagging.', 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80', ['Python', 'PyTorch', 'OpenCV', 'Neural Networks'], '94.8% Validation Accuracy • 42 FPS Inference')"
+                    data-cursor="READ CASE →"
+                    class="comic-panel panel-reveal bg-paper p-4 sm:p-5 flex flex-col justify-between group">
+                    <div>
+                        <!-- Figure Top Metadata Bar -->
+                        <div class="flex items-center justify-between font-mono text-xs font-extrabold pb-3 mb-3 border-b-2 border-ink">
+                            <span>FIG. 01 — AI &amp; COMPUTER VISION</span>
+                            <span class="px-2 py-0.5 bg-comicYellow border border-ink">01 / 04</span>
+                        </div>
+
+                        <!-- Hover-Zoom Image Frame -->
+                        <div class="zoom-frame relative h-64 sm:h-72 border-[3px] border-ink bg-ink mb-5">
+                            <img 
+                                src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80" 
+                                alt="Artificial Intelligence Neural Network Core"
+                                class="zoom-photo w-full h-full object-cover"
+                                onerror="this.onerror=null; this.src='https://placehold.co/800x500/0A0A0C/FFD60A?text=FIG.01+AI+VISION';"
+                            >
+                            <div class="absolute top-3 right-3 px-3 py-1 bg-comicRed text-paper font-mono text-xs font-extrabold border-2 border-ink shadow-comic-sm">
+                                PYTORCH // CNN
+                            </div>
+                        </div>
+
+                        <h3 class="font-comic text-3xl sm:text-4xl uppercase tracking-wide group-hover:text-comicRed transition-colors">
+                            NEURAL VISION CLASSIFIER
+                        </h3>
+                        <p class="text-sm sm:text-base text-ink/80 mt-2 leading-relaxed">
+                            Deep learning computer vision pipeline engineered for real-time frame classification, feature extraction, and live telemetry.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-5 mt-5 border-t-2 border-ink">
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[11px] font-bold">
+                            <span class="px-2.5 py-1 bg-paperAlt border border-ink">Python</span>
+                            <span class="px-2.5 py-1 bg-paperAlt border border-ink">PyTorch</span>
+                            <span class="px-2.5 py-1 bg-paperAlt border border-ink">OpenCV</span>
+                        </div>
+                        <span class="font-mono text-xs font-extrabold uppercase underline decoration-2 group-hover:text-comicRed">
+                            VIEW CASE &rarr;
+                        </span>
+                    </div>
+                </article>
+
+                <!-- PANEL 02 / 04: Algorithm & Graph Pathfinding Engine -->
+                <article 
+                    onclick="openCaseModal('Algorithm & Graph Visualizer', 'FIG. 02 // DATA STRUCTURES & ALGORITHMS', '02 / 04', 'Interactive algorithm sandbox built in C++ and JavaScript visualizing Dijkstra, A*, BFS/DFS, and sorting complexities across weighted graph topologies.', 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80', ['C++ / STL', 'JavaScript', 'Graph Theory', 'DSA'], 'O(E log V) Shortest Path • 60 FPS Canvas')"
+                    data-cursor="READ CASE →"
+                    class="comic-panel panel-reveal bg-paper p-4 sm:p-5 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between font-mono text-xs font-extrabold pb-3 mb-3 border-b-2 border-ink">
+                            <span>FIG. 02 — ALGORITHMS &amp; DSA</span>
+                            <span class="px-2 py-0.5 bg-comicBlue text-paper border border-ink">02 / 04</span>
+                        </div>
+
+                        <div class="zoom-frame relative h-64 sm:h-72 border-[3px] border-ink bg-ink mb-5">
+                            <img 
+                                src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80" 
+                                alt="Algorithmic Source Code Display"
+                                class="zoom-photo w-full h-full object-cover"
+                                onerror="this.onerror=null; this.src='https://placehold.co/800x500/0A0A0C/2A4FFB?text=FIG.02+ALGORITHMS';"
+                            >
+                            <div class="absolute top-3 right-3 px-3 py-1 bg-comicBlue text-paper font-mono text-xs font-extrabold border-2 border-ink shadow-comic-sm">
+                                C++ / GRAPH ENGINE
+                            </div>
+                        </div>
+
+                        <h3 class="font-comic text-3xl sm:text-4xl uppercase tracking-wide group-hover:text-comicBlue transition-colors">
+                            GRAPH &amp; PATHFINDING ENGINE
+                        </h3>
+                        <p class="text-sm sm:text-base text-ink/80 mt-2 leading-relaxed">
+                            Step-by-step visual debugger for A*, Dijkstra, and heuristic maze solvers built for Air University DSA lab demonstrations.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-5 mt-5 border-t-2 border-ink">
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[11px] font-bold">
+                            <span class="px-2.5 py-1 bg-paperAlt border border-ink">C++</span>
+                            <span class="px-2.5 py-1 bg-paperAlt border border-ink">Algorithms</span>
+                            <span class="px-2.5 py-1 bg-paperAlt border border-ink">HTML5 Canvas</span>
+                        </div>
+                        <span class="font-mono text-xs font-extrabold uppercase underline decoration-2 group-hover:text-comicBlue">
+                            VIEW CASE &rarr;
+                        </span>
+                    </div>
+                </article>
+
+                <!-- PANEL 03 / 04: Linux Packet Sniffer & Network Security -->
+                <article 
+                    onclick="openCaseModal('NetPulse Packet & Security Monitor', 'FIG. 03 // COMPUTER NETWORKS & CYBERSEC', '03 / 04', 'Engineered a raw-socket network packet analyzer on Linux to dissect TCP/UDP/ICMP headers in real time and flag suspicious port-sweep signatures.', 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80', ['Linux', 'Python', 'TCP/IP Sockets', 'CyberSecurity'], 'Sub-2ms Packet Inspection • Real-Time Alerts')"
+                    data-cursor="READ CASE →"
+                    class="comic-panel panel-reveal bg-paper p-4 sm:p-5 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between font-mono text-xs font-extrabold pb-3 mb-3 border-b-2 border-ink">
+                            <span>FIG. 03 — NETWORKS &amp; SECURITY</span>
+                            <span class="px-2 py-0.5 bg-comicYellow border border-ink">03 / 04</span>
+                        </div>
+
+                        <div class="zoom-frame relative h-64 sm:h-72 border-[3px] border-ink bg-ink mb-5">
+                            <img 
+                                src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1000&q=80" 
+                                alt="Server Infrastructure and Network Telemetry"
+                                class="zoom-photo w-full h-full object-cover"
+                                onerror="this.onerror=null; this.src='https://placehold.co/800x500/0A0A0C/FF2A3C?text=FIG.03+NETWORKS';"
+                            >
+                            <div class="absolute top-3 right-3 px-3 py-1 bg-ink text-comicYellow font-mono text-xs font-extrabold border-2 border-paper shadow-comic-sm">
+                                LINUX // SOCKETS
+                            </div>
+                        </div>
+
+                        <h3 class="font-comic text-3xl sm:text-4xl uppercase tracking-wide group-hover:text-comicRed transition-colors">
+                            NETPULSE PACKET MONITOR
+                        </h3>
+                        <p class="text-sm sm:text-base text-ink/80 mt-2 leading-relaxed">
+                            Low-level Linux socket analyzer inspecting live network frames, bandwidth anomalies, and defensive firewall rules.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-5 mt-5 border-t-2 border-ink">
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[11px] font-bold">
+                            <span class="px-2.5 py-1 bg-paperAlt border border-ink">Linux</span>
+                            <span class="px-2.5 py-1 bg-paperAlt border border-ink">TCP/IP</span>
+                            <span class="px-2.5 py-1 bg-paperAlt border border-ink">Security</span>
+                        </div>
+                        <span class="font-mono text-xs font-extrabold uppercase underline decoration-2 group-hover:text-comicRed">
+                            VIEW CASE &rarr;
+                        </span>
+                    </div>
+                </article>
+
+                <!-- PANEL 04 / 04: AU E-9 Student Command Portal -->
+                <article 
+                    onclick="openCaseModal('AU E-9 Campus Command Portal', 'FIG. 04 // FULL-STACK WEB ENGINEERING', '04 / 04', 'Designed and built a full-stack academic hub for Air University E-9 students featuring SGPA/CGPA forecasting, lab deadline boards, and society event feeds.', 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80', ['React', 'Tailwind CSS', 'Node.js', 'PostgreSQL'], 'Used by 120+ CS Peers • 99 Lighthouse Score')"
+                    data-cursor="READ CASE →"
+                    class="comic-panel panel-reveal bg-paper p-4 sm:p-5 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between font-mono text-xs font-extrabold pb-3 mb-3 border-b-2 border-ink">
+                            <span>FIG. 04 — FULL-STACK PLATFORM</span>
+                            <span class="px-2 py-0.5 bg-comicRed text-paper border border-ink">04 / 04</span>
+                        </div>
+
+                        <div class="zoom-frame relative h-64 sm:h-72 border-[3px] border-ink bg-ink mb-5">
+                            <img 
+                                src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80" 
+                                alt="Microprocessor Hardware and Systems Engineering"
+                                class="zoom-photo w-full h-full object-cover"
+                                onerror="this.onerror=null; this.src='https://placehold.co/800x500/0A0A0C/FFD60A?text=FIG.04+AU+E9+HUB';"
+                            >
+                            <div class="absolute top-3 right-3 px-3 py-1 bg-comicYellow text-ink font-mono text-xs font-extrabold border-2 border-ink shadow-comic-sm">
+                                FULL-STACK // AU E-9
+                            </div>
+                        </div>
+
+                        <h3 class="font-comic text-3xl sm:text-4xl uppercase tracking-wide group-hover:text-comicBlue transition-colors">
+                            AU E-9 STUDENT PORTAL
+                        </h3>
+                        <p class="text-sm sm:text-base text-ink/80 mt-2 leading-relaxed">
+                            Responsive academic dashboard crafted for Air University Islamabad students to calculate GPA and track semester labs.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-5 mt-5 border-t-2 border-ink">
+                        <div class="flex flex-wrap gap-1.5 font-mono text-[11px] font-bold">
+                            <span class="px-2.5 py-1 bg-paperAlt border border-ink">React</span>
+                            <span class="px-2.5 py-1 bg-paperAlt border border-ink">Node.js</span>
+                            <span class="px-2.5 py-1 bg-paperAlt border border-ink">SQL</span>
+                        </div>
+                        <span class="font-mono text-xs font-extrabold uppercase underline decoration-2 group-hover:text-comicBlue">
+                            VIEW CASE &rarr;
+                        </span>
+                    </div>
+                </article>
+
+            </div>
+
+            <!-- =========================================================
+                 FIG. 04.2 — INTERACTIVE WIREFRAME-TO-PRODUCTION SLIDER
+                 (Directly Inspired by DiegoGomes.nl's FIG. 04.2 Comparison!)
+                 ========================================================= -->
+            <div class="mt-16 comic-panel bg-paperAlt p-5 sm:p-8 panel-reveal">
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 mb-6 border-b-2 border-ink">
+                    <div>
+                        <span class="font-mono text-xs font-extrabold text-comicRed uppercase">FIG. 04.2 — INTERACTIVE ARCHITECTURE INSPECTOR</span>
+                        <h3 class="font-comic text-3xl sm:text-4xl uppercase mt-1">BLUEPRINT WIREFRAME VS. PRODUCTION CODE</h3>
+                    </div>
+                    <span class="px-3 py-1 bg-ink text-comicYellow font-mono text-xs font-bold">DRAG SLIDER &harr;</span>
+                </div>
+
+                <div id="compare-container" data-cursor="DRAG ↔" class="relative w-full h-72 sm:h-96 border-[3px] border-ink overflow-hidden select-none bg-ink">
+                    <!-- AFTER: Full High-Contrast Production Render -->
+                    <div class="absolute inset-0">
+                        <img 
+                            src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=1400&q=80" 
+                            alt="Production Code & Neural Matrix"
+                            class="w-full h-full object-cover"
+                        >
+                        <div class="absolute inset-0 bg-ink/45 flex items-end p-6">
+                            <div class="bg-comicYellow text-ink border-2 border-ink px-4 py-2 shadow-comic-sm">
+                                <span class="font-mono text-xs font-extrabold">AFTER // COMPILED PRODUCTION BUILD</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BEFORE: Architectural Blueprint / Wireframe Layer (Clipped by Slider) -->
+                    <div id="compare-before" class="absolute inset-0 bg-paper halftone-subtle overflow-hidden" style="width: 50%;">
+                        <div class="w-full h-full p-6 sm:p-10 flex flex-col justify-between border-r-4 border-comicRed min-w-[300px] sm:min-w-[700px]">
+                            <div class="flex items-center justify-between font-mono text-xs font-extrabold text-ink">
+                                <span>BEFORE // SYSTEM ARCHITECTURE WIREFRAME</span>
+                                <span class="px-2 py-0.5 bg-comicBlue text-paper">SPEC v1.0</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-4 my-auto max-w-2xl">
+                                <div class="p-4 border-2 border-dashed border-ink bg-paper">
+                                    <span class="font-mono text-[10px] font-bold block text-comicRed">01. INPUT</span>
+                                    <span class="font-comic text-xl">DATA STREAM</span>
+                                </div>
+                                <div class="p-4 border-2 border-dashed border-ink bg-paper">
+                                    <span class="font-mono text-[10px] font-bold block text-comicBlue">02. ENGINE</span>
+                                    <span class="font-comic text-xl">C++ / PYTHON</span>
+                                </div>
+                                <div class="p-4 border-2 border-dashed border-ink bg-paper">
+                                    <span class="font-mono text-[10px] font-bold block text-ink">03. OUTPUT</span>
+                                    <span class="font-comic text-xl">REAL-TIME UI</span>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="inline-block bg-ink text-paper font-mono text-xs font-bold px-3 py-1.5">
+                                    WIREFRAME SPEC // ZERO LATENCY TARGET
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Draggable Handle -->
+                    <div id="compare-handle" class="absolute top-0 bottom-0 w-1 bg-comicRed cursor-ew-resize" style="left: 50%;">
+                        <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-comicYellow border-[3px] border-ink shadow-comic flex items-center justify-center text-ink font-mono font-extrabold text-xs">
+                            &harr;
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 03: INK-BLACK COMIC MANIFESTO STRIP
+         (Inspired by DiegoGomes.nl's Bold Typographic Manifesto!)
+         ========================================================= -->
+    <section id="ch-manifesto" data-chapter="CH. 03 / 06 — MANIFESTO" class="py-24 sm:py-32 bg-ink text-paper halftone-dark border-b-[4px] border-ink relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12 panel-reveal">
+                <span class="inline-block px-3 py-1 bg-comicYellow text-ink font-mono text-xs font-extrabold uppercase">
+                    CHAPTER 03 // CODE PHILOSOPHY
+                </span>
+            </div>
+
+            <!-- 4-Panel Graphic Novel Manifesto Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="p-8 border-[3px] border-paper bg-ink shadow-[7px_7px_0px_#FF2A3C] panel-reveal">
+                    <span class="font-mono text-xs text-comicRed font-bold">PANEL 01 // FUNDAMENTALS</span>
+                    <h3 class="font-comic text-4xl sm:text-6xl uppercase leading-[0.94] mt-3">
+                        FRAMEWORKS CHANGE EVERY WEEK.<br>
+                        <span class="text-comicYellow">LOGIC DOESN'T.</span>
+                    </h3>
+                </div>
+
+                <div class="p-8 border-[3px] border-paper bg-ink shadow-[7px_7px_0px_#2A4FFB] panel-reveal">
+                    <span class="font-mono text-xs text-comicBlue font-bold">PANEL 02 // CRAFTSMANSHIP</span>
+                    <h3 class="font-comic text-4xl sm:text-6xl uppercase leading-[0.94] mt-3">
+                        ANYONE CAN PROMPT.<br>
+                        <span class="text-comicRed">FEW CAN ARCHITECT.</span>
+                    </h3>
+                </div>
+
+                <div class="p-8 border-[3px] border-paper bg-ink shadow-[7px_7px_0px_#FFD60A] panel-reveal">
+                    <span class="font-mono text-xs text-comicYellow font-bold">PANEL 03 // PERFORMANCE</span>
+                    <h3 class="font-comic text-4xl sm:text-6xl uppercase leading-[0.94] mt-3">
+                        CLEAN MEMORY.<br>
+                        <span class="text-paper underline decoration-comicRed decoration-4">ZERO BLOAT.</span>
+                    </h3>
+                </div>
+
+                <div class="p-8 border-[3px] border-paper bg-comicRed text-ink shadow-[7px_7px_0px_#F6F4F1] panel-reveal flex flex-col justify-between">
+                    <span class="font-mono text-xs font-extrabold uppercase">PANEL 04 // AIR UNIVERSITY E-9 CREED</span>
+                    <p class="font-comic text-3xl sm:text-5xl uppercase leading-[0.96] mt-3">
+                        BUILT WITH DISCIPLINE IN ISLAMABAD. ENGINEERED FOR THE WORLD.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 04: STACK & CS DISCIPLINES (NUMBERED 01–05 ROWS)
+         ========================================================= -->
+    <section id="ch-stack" data-chapter="CH. 04 / 06 — CS STACK" class="py-20 sm:py-28 bg-paper border-b-[4px] border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-10 border-b-[3px] border-ink panel-reveal">
+                <div>
+                    <span class="inline-block px-3 py-1 bg-comicBlue text-paper font-mono text-xs font-extrabold uppercase border-2 border-ink shadow-comic-sm mb-3">
+                        CHAPTER 04 // DISCIPLINES &amp; ARSENAL
+                    </span>
+                    <h2 class="font-comic text-5xl sm:text-7xl uppercase leading-[0.9]">
+                        STACK &amp; CAPABILITIES<span class="text-comicBlue">.</span>
+                    </h2>
+                </div>
+                <p class="font-mono text-xs sm:text-sm font-bold text-ink/75">
+                    01 &rarr; 05 // CORE COMPUTER SCIENCE DOMAINS
+                </p>
+            </div>
+
+            <!-- Numbered Editorial Rows (DiegoGomes.nl Capabilities Style) -->
+            <div class="divide-y-[3px] divide-ink border-y-[3px] border-ink panel-reveal">
+                
+                <!-- Row 01 -->
+                <div class="group py-6 sm:py-8 px-4 hover:bg-comicYellow transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-baseline gap-4 sm:gap-6">
+                        <span class="font-mono text-sm sm:text-base font-extrabold text-comicRed group-hover:text-ink">01</span>
+                        <h3 class="font-comic text-3xl sm:text-5xl uppercase tracking-wide">ALGORITHMS &amp; C++ SYSTEMS</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs font-bold">
+                        <span class="px-3 py-1 bg-paper border-2 border-ink">C++17 / STL</span>
+                        <span class="px-3 py-1 bg-paper border-2 border-ink">Data Structures</span>
+                        <span class="px-3 py-1 bg-paper border-2 border-ink">OOP &amp; Memory</span>
+                    </div>
+                </div>
+
+                <!-- Row 02 -->
+                <div class="group py-6 sm:py-8 px-4 hover:bg-comicYellow transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-baseline gap-4 sm:gap-6">
+                        <span class="font-mono text-sm sm:text-base font-extrabold text-comicBlue group-hover:text-ink">02</span>
+                        <h3 class="font-comic text-3xl sm:text-5xl uppercase tracking-wide">AI &amp; MACHINE INTELLIGENCE</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs font-bold">
+                        <span class="px-3 py-1 bg-paper border-2 border-ink">Python</span>
+                        <span class="px-3 py-1 bg-paper border-2 border-ink">PyTorch / CNN</span>
+                        <span class="px-3 py-1 bg-paper border-2 border-ink">Computer Vision</span>
+                    </div>
+                </div>
+
+                <!-- Row 03 -->
+                <div class="group py-6 sm:py-8 px-4 hover:bg-comicYellow transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-baseline gap-4 sm:gap-6">
+                        <span class="font-mono text-sm sm:text-base font-extrabold text-comicRed group-hover:text-ink">03</span>
+                        <h3 class="font-comic text-3xl sm:text-5xl uppercase tracking-wide">FULL-STACK WEB ENGINEERING</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs font-bold">
+                        <span class="px-3 py-1 bg-paper border-2 border-ink">JavaScript ES6+</span>
+                        <span class="px-3 py-1 bg-paper border-2 border-ink">React &amp; Tailwind</span>
+                        <span class="px-3 py-1 bg-paper border-2 border-ink">Node.js &amp; REST</span>
+                    </div>
+                </div>
+
+                <!-- Row 04 -->
+                <div class="group py-6 sm:py-8 px-4 hover:bg-comicYellow transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-baseline gap-4 sm:gap-6">
+                        <span class="font-mono text-sm sm:text-base font-extrabold text-comicBlue group-hover:text-ink">04</span>
+                        <h3 class="font-comic text-3xl sm:text-5xl uppercase tracking-wide">OPERATING SYSTEMS &amp; NETWORKS</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs font-bold">
+                        <span class="px-3 py-1 bg-paper border-2 border-ink">Linux / Bash</span>
+                        <span class="px-3 py-1 bg-paper border-2 border-ink">TCP/IP Sockets</span>
+                        <span class="px-3 py-1 bg-paper border-2 border-ink">Info Security</span>
+                    </div>
+                </div>
+
+                <!-- Row 05 -->
+                <div class="group py-6 sm:py-8 px-4 hover:bg-comicYellow transition-colors flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div class="flex items-baseline gap-4 sm:gap-6">
+                        <span class="font-mono text-sm sm:text-base font-extrabold text-comicRed group-hover:text-ink">05</span>
+                        <h3 class="font-comic text-3xl sm:text-5xl uppercase tracking-wide">DATABASES &amp; DEV WORKFLOWS</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2 font-mono text-xs font-bold">
+                        <span class="px-3 py-1 bg-paper border-2 border-ink">PostgreSQL / MySQL</span>
+                        <span class="px-3 py-1 bg-paper border-2 border-ink">Git &amp; GitHub</span>
+                        <span class="px-3 py-1 bg-paper border-2 border-ink">Docker Labs</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Infinite Comic Marquee Ticker -->
+        <div class="mt-16 bg-ink text-paper py-4 border-y-[3px] border-ink overflow-hidden">
+            <div class="animate-marquee font-comic text-2xl sm:text-3xl tracking-wider uppercase flex items-center gap-8">
+                <span>C++ SYSTEMS</span>
+                <span class="text-comicRed">&diams;</span>
+                <span>AIR UNIVERSITY E-9 ISLAMABAD</span>
+                <span class="text-comicYellow">&diams;</span>
+                <span>DATA STRUCTURES &amp; ALGORITHMS</span>
+                <span class="text-comicBlue">&diams;</span>
+                <span>MACHINE LEARNING</span>
+                <span class="text-comicRed">&diams;</span>
+                <span>FULL-STACK ARCHITECTURE</span>
+                <span class="text-comicYellow">&diams;</span>
+                <span>LINUX &amp; NETWORKS</span>
+                <span class="text-comicBlue">&diams;</span>
+                <!-- Duplicate for seamless loop -->
+                <span>C++ SYSTEMS</span>
+                <span class="text-comicRed">&diams;</span>
+                <span>AIR UNIVERSITY E-9 ISLAMABAD</span>
+                <span class="text-comicYellow">&diams;</span>
+                <span>DATA STRUCTURES &amp; ALGORITHMS</span>
+                <span class="text-comicBlue">&diams;</span>
+                <span>MACHINE LEARNING</span>
+                <span class="text-comicRed">&diams;</span>
+                <span>FULL-STACK ARCHITECTURE</span>
+                <span class="text-comicYellow">&diams;</span>
+                <span>LINUX &amp; NETWORKS</span>
+                <span class="text-comicBlue">&diams;</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 05: ORIGIN STORY — AIR UNIVERSITY E-9, ISLAMABAD
+         ========================================================= -->
+    <section id="ch-origin" data-chapter="CH. 05 / 06 — ORIGIN STORY" class="py-20 sm:py-28 bg-paperAlt halftone-subtle border-b-[4px] border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left 5 Cols: Secondary Cropped Portrait Comic Panel -->
+                <div class="lg:col-span-5 panel-reveal">
+                    <div data-cursor="ZOOM +" class="comic-panel bg-paper p-4 max-w-md mx-auto">
+                        <div class="flex items-center justify-between font-mono text-xs font-extrabold pb-2.5 mb-2.5 border-b-2 border-ink">
+                            <span>FIG. 05 — ORIGIN ARCHIVE</span>
+                            <span class="text-comicBlue">ISB // PK</span>
+                        </div>
+                        <div class="zoom-frame relative aspect-square border-[3px] border-ink bg-ink">
+                            <img 
+                                src="img.jpeg" 
+                                alt="Portrait of Air University Computer Science Student"
+                                class="zoom-photo w-full h-full object-cover object-top"
+                                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80';"
+                            >
+                            <div class="absolute top-3 left-3 bg-ink text-comicYellow font-mono text-[11px] font-bold px-2.5 py-1 border border-paper">
+                                SECTOR E-9 / E-8
+                            </div>
+                        </div>
+                        <p class="font-mono text-xs font-bold mt-3 text-ink/85">
+                            &ldquo;Every great system starts with a blank terminal and a stubborn curiosity.&rdquo;
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right 7 Cols: Narrative & Academic Timeline -->
+                <div class="lg:col-span-7 space-y-6 panel-reveal">
+                    <span class="inline-block px-3 py-1 bg-comicYellow text-ink font-mono text-xs font-extrabold uppercase border-2 border-ink shadow-comic-sm">
+                        CHAPTER 05 // ORIGIN ISSUE
+                    </span>
+                    <h2 class="font-comic text-5xl sm:text-7xl uppercase leading-[0.9]">
+                        THE STORY SO FAR<span class="text-comicRed">.</span>
+                    </h2>
+                    <p class="text-base sm:text-lg text-ink/85 leading-relaxed">
+                        Pursuing my <strong>Bachelor of Science in Computer Science</strong> at <strong>Air University (Main Campus, Sector E-9, Islamabad)</strong>. Nestled at the foothills of the Margalla Hills, my daily routine revolves around algorithmic problem solving, lab engineering, and building software that merges low-level speed with bold visual craft.
+                    </p>
+
+                    <!-- Comic Timeline Cards -->
+                    <div class="space-y-4 pt-2">
+                        <div class="p-4 sm:p-5 bg-paper border-[2.5px] border-ink shadow-comic-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span class="font-mono text-xs font-extrabold text-comicRed">PRESENT // BSCS UNDERGRADUATE</span>
+                                <h3 class="font-comic text-2xl uppercase">AIR UNIVERSITY — SECTOR E-9, ISLAMABAD</h3>
+                                <p class="text-xs sm:text-sm text-ink/75 font-medium">Faculty of Computing &amp; Artificial Intelligence • Core CS &amp; Systems Labs</p>
+                            </div>
+                            <span class="self-start sm:self-center px-3 py-1 bg-ink text-comicYellow font-mono text-xs font-bold">ACTIVE</span>
+                        </div>
+
+                        <div class="p-4 sm:p-5 bg-paper border-[2.5px] border-ink shadow-comic-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span class="font-mono text-xs font-extrabold text-comicBlue">HACKATHONS &amp; COMPETITIVE CODING</span>
+                                <h3 class="font-comic text-2xl uppercase">ALGORITHMIC SPRINTS &amp; TEAM BUILDS</h3>
+                                <p class="text-xs sm:text-sm text-ink/75 font-medium">C++ speed programming, UI engineering, and campus tech societies</p>
+                            </div>
+                            <span class="self-start sm:self-center px-3 py-1 bg-comicYellow border border-ink font-mono text-xs font-bold">BUILDER</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         CHAPTER 06: NEXT FRAME: YOURS (CONTACT & DIRECT UPLINK)
+         ========================================================= -->
+    <section id="ch-contact" data-chapter="CH. 06 / 06 — CONTACT" class="py-20 sm:py-28 bg-paper">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left 5 Cols: Bold Callout & Copyable University Email -->
+                <div class="lg:col-span-5 space-y-6 panel-reveal">
+                    <span class="inline-block px-3 py-1 bg-comicRed text-paper font-mono text-xs font-extrabold uppercase border-2 border-ink shadow-comic-sm">
+                        CHAPTER 06 // FINAL FRAME
+                    </span>
+                    <h2 class="font-comic text-6xl sm:text-7xl uppercase leading-[0.88]">
+                        NEXT FRAME:<br><span class="text-comicBlue">YOURS.</span>
+                    </h2>
+                    <p class="text-base text-ink/85 leading-relaxed">
+                        Looking for a dedicated Computer Science intern, hackathon teammate in Islamabad, or full-stack collaborator? Let's write the next issue together.
+                    </p>
+
+                    <!-- Copy Email Box -->
+                    <div class="p-4 bg-comicYellow border-[3px] border-ink shadow-comic flex items-center justify-between gap-3">
+                        <div class="overflow-hidden">
+                            <span class="font-mono text-[10px] font-extrabold uppercase block">DIRECT UNIVERSITY EMAIL</span>
+                            <span id="email-text" class="font-mono text-xs sm:text-sm font-extrabold truncate block">cs.student@students.au.edu.pk</span>
+                        </div>
+                        <button onclick="copyEmail()" data-cursor="COPY!" class="comic-btn px-3.5 py-2 bg-ink text-paper font-mono font-bold text-xs uppercase shrink-0">
+                            COPY
+                        </button>
+                    </div>
+
+                    <!-- Social Badges -->
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" data-cursor="GITHUB" class="comic-btn px-4 py-2.5 bg-paper font-mono text-xs font-extrabold uppercase flex items-center gap-2">
+                            <i class="fa-brands fa-github text-base"></i> GITHUB
+                        </a>
+                        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" data-cursor="LINKEDIN" class="comic-btn px-4 py-2.5 bg-paper font-mono text-xs font-extrabold uppercase flex items-center gap-2">
+                            <i class="fa-brands fa-linkedin-in text-base"></i> LINKEDIN
+                        </a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" data-cursor="INSTA" class="comic-btn px-4 py-2.5 bg-paper font-mono text-xs font-extrabold uppercase flex items-center gap-2">
+                            <i class="fa-brands fa-instagram text-base"></i> INSTAGRAM
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right 7 Cols: Comic Dispatch Message Form -->
+                <div class="lg:col-span-7 panel-reveal">
+                    <form id="contact-form" class="comic-panel bg-paperAlt p-6 sm:p-9 space-y-5">
+                        <div class="flex items-center justify-between pb-3 border-b-2 border-ink font-mono text-xs font-extrabold">
+                            <span>DISPATCH FORM // ISSUE #01</span>
+                            <span class="text-comicRed">STATUS: OPEN</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" class="block font-mono text-xs font-extrabold uppercase mb-1.5">YOUR NAME *</label>
+                                <input type="text" id="name" required placeholder="Bilal Ahmed" class="w-full px-4 py-3 bg-paper border-[2.5px] border-ink font-sans text-sm font-medium focus:outline-none focus:bg-comicYellow/20">
+                            </div>
+                            <div>
+                                <label for="email" class="block font-mono text-xs font-extrabold uppercase mb-1.5">YOUR EMAIL *</label>
+                                <input type="email" id="email" required placeholder="bilal@company.com" class="w-full px-4 py-3 bg-paper border-[2.5px] border-ink font-sans text-sm font-medium focus:outline-none focus:bg-comicYellow/20">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="subject" class="block font-mono text-xs font-extrabold uppercase mb-1.5">TOPIC *</label>
+                            <input type="text" id="subject" required placeholder="Internship / Project Collaboration / AU Hackathon" class="w-full px-4 py-3 bg-paper border-[2.5px] border-ink font-sans text-sm font-medium focus:outline-none focus:bg-comicYellow/20">
+                        </div>
+
+                        <div>
+                            <label for="message" class="block font-mono text-xs font-extrabold uppercase mb-1.5">MESSAGE *</label>
+                            <textarea id="message" rows="4" required placeholder="Write your message panel here..." class="w-full px-4 py-3 bg-paper border-[2.5px] border-ink font-sans text-sm font-medium focus:outline-none focus:bg-comicYellow/20 resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" data-cursor="SEND!" class="comic-btn w-full py-4 bg-comicRed text-paper font-comic text-2xl tracking-wider uppercase flex items-center justify-center gap-3">
+                            <span>SEND DISPATCH</span>
+                            <i class="fa-solid fa-bolt text-lg"></i>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-8 bg-ink text-paper border-t-[4px] border-ink font-mono text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 [Your Name] — BSCS AIR UNIVERSITY (SECTOR E-9, ISLAMABAD)</p>
+            <p class="text-comicYellow font-bold">END OF ISSUE #01 // TO BE CONTINUED...</p>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         CASE STUDY COMIC MODAL DRAWER
+         ========================================================= -->
+    <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/85 backdrop-blur-sm">
+        <div class="relative w-full max-w-2xl bg-paper border-[4px] border-ink shadow-[12px_12px_0px_#FF2A3C] overflow-hidden">
+            <div class="flex items-center justify-between px-5 py-3 bg-ink text-paper font-mono text-xs font-bold">
+                <span id="modal-fig">FIG. 01 // CASE FILE</span>
+                <button onclick="closeCaseModal()" data-cursor="CLOSE" class="px-3 py-1 bg-comicRed text-paper font-extrabold uppercase border border-paper">
+                    CLOSE &times;
+                </button>
+            </div>
+            <div class="h-60 sm:h-72 border-b-[3px] border-ink bg-ink overflow-hidden">
+                <img id="modal-img" src="" alt="Project Preview" class="w-full h-full object-cover">
+            </div>
+            <div class="p-6 sm:p-8 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span id="modal-category" class="font-mono text-xs font-extrabold text-comicRed uppercase"></span>
+                    <span id="modal-metric" class="px-2.5 py-0.5 bg-comicYellow border border-ink font-mono text-xs font-extrabold"></span>
+                </div>
+                <h3 id="modal-title" class="font-comic text-4xl uppercase tracking-wide"></h3>
+                <p id="modal-desc" class="text-sm sm:text-base text-ink/85 leading-relaxed"></p>
+                <div id="modal-tags" class="flex flex-wrap gap-2 pt-2 font-mono text-xs font-bold"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         INTERACTIVE STORYBOARD ENGINE (JAVASCRIPT)
+         ========================================================= -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            /* =========================================================
+               1. SKIPPABLE COMIC SPLASH INTRO
+               ========================================================= */
+            const introScreen = document.getElementById('comic-intro');
+            const introBar = document.getElementById('intro-bar');
+            const introPercent = document.getElementById('intro-percent');
+            let progress = 15;
+
+            const introInterval = setInterval(() => {
+                progress += Math.floor(Math.random() * 24) + 14;
+                if (progress >= 100) {
+                    progress = 100;
+                    introBar.style.width = '100%';
+                    introPercent.textContent = '100%';
+                    clearInterval(introInterval);
+                    setTimeout(dismissIntro, 380);
+                } else {
+                    introBar.style.width = `${progress}%`;
+                    introPercent.textContent = `${progress}%`;
+                }
+            }, 140);
+
+            /* =========================================================
+               2. CUSTOM KINETIC COMIC CURSOR WITH SPEECH BADGES
+               ========================================================= */
+            const cursorEl = document.getElementById('comic-cursor');
+            const cursorText = document.getElementById('comic-cursor-text');
+
+            let mouseX = window.innerWidth / 2;
+            let mouseY = window.innerHeight / 2;
+            let curX = mouseX;
+            let curY = mouseY;
+
+            window.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+            });
+
+            function animateComicCursor() {
+                curX += (mouseX - curX) * 0.24;
+                curY += (mouseY - curY) * 0.24;
+                cursorEl.style.left = `${curX}px`;
+                cursorEl.style.top = `${curY}px`;
+                requestAnimationFrame(animateComicCursor);
+            }
+            animateComicCursor();
+
+            document.querySelectorAll('[data-cursor]').forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    const label = el.getAttribute('data-cursor');
+                    cursorText.textContent = label;
+                    cursorEl.classList.add('cursor-badge');
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursorEl.classList.remove('cursor-badge');
+                });
+            });
+
+            document.querySelectorAll('a:not([data-cursor]), button:not([data-cursor]), input, textarea').forEach(el => {
+                el.addEventListener('mouseenter', () => cursorEl.classList.add('cursor-active'));
+                el.addEventListener('mouseleave', () => cursorEl.classList.remove('cursor-active'));
+            });
+
+            /* =========================================================
+               3. LIVE TIMECODE & SCROLL-LINKED CHAPTER HUD
+               ========================================================= */
+            const hudChapter = document.getElementById('hud-chapter');
+            const hudTimecode = document.getElementById('hud-timecode');
+            const chapters = document.querySelectorAll('section[data-chapter]');
+
+            // Live 24fps Editorial Timecode
+            let frameCount = 0;
+            setInterval(() => {
+                frameCount++;
+                const frames = String(frameCount % 24).padStart(2, '0');
+                const totalSec = Math.floor(frameCount / 24);
+                const secs = String(totalSec % 60).padStart(2, '0');
+                const mins = String(Math.floor(totalSec / 60) % 60).padStart(2, '0');
+                hudTimecode.textContent = `00:${mins}:${secs}:${frames}`;
+            }, 1000 / 24);
+
+            // Active Chapter Detector on Scroll
+            const chapterObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        hudChapter.textContent = entry.target.getAttribute('data-chapter');
+                    }
+                });
+            }, { threshold: 0.35 });
+
+            chapters.forEach(sec => chapterObserver.observe(sec));
+
+            /* =========================================================
+               4. SCROLL REVEAL FOR COMIC PANELS
+               ========================================================= */
+            const revealPanels = document.querySelectorAll('.panel-reveal');
+            const panelObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            revealPanels.forEach(panel => panelObserver.observe(panel));
+
+            /* =========================================================
+               5. DRAGGABLE WIREFRAME-TO-CODE COMPARISON SLIDER (FIG 04.2)
+               ========================================================= */
+            const compareContainer = document.getElementById('compare-container');
+            const compareBefore = document.getElementById('compare-before');
+            const compareHandle = document.getElementById('compare-handle');
+            let isDragging = false;
+
+            function updateSliderPosition(clientX) {
+                const rect = compareContainer.getBoundingClientRect();
+                let offsetX = clientX - rect.left;
+                offsetX = Math.max(0, Math.min(offsetX, rect.width));
+                const percent = (offsetX / rect.width) * 100;
+                compareBefore.style.width = `${percent}%`;
+                compareHandle.style.left = `${percent}%`;
+            }
+
+            compareContainer.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                updateSliderPosition(e.clientX);
+            });
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                updateSliderPosition(e.clientX);
+            });
+            window.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+
+            // Touch support for mobile
+            compareContainer.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                updateSliderPosition(e.touches[0].clientX);
+            }, { passive: true });
+            window.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                updateSliderPosition(e.touches[0].clientX);
+            }, { passive: true });
+            window.addEventListener('touchend', () => {
+                isDragging = false;
+            });
+
+            /* =========================================================
+               6. INDEX DRAWER & FORM DISPATCH
+               ========================================================= */
+            const indexDrawer = document.getElementById('index-drawer');
+            const indexToggleBtn = document.getElementById('index-toggle-btn');
+            const indexCloseBtn = document.getElementById('index-close-btn');
+
+            indexToggleBtn.addEventListener('click', () => {
+                indexDrawer.classList.remove('hidden');
+            });
+            indexCloseBtn.addEventListener('click', () => {
+                indexDrawer.classList.add('hidden');
+            });
+            document.querySelectorAll('.index-link').forEach(link => {
+                link.addEventListener('click', () => indexDrawer.classList.add('hidden'));
+            });
+
+            document.getElementById('contact-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const sender = document.getElementById('name').value.trim();
+                showComicToast(`BOOM! DISPATCH SENT FROM ${sender.toUpperCase() || 'READER'}!`);
+                e.target.reset();
+            });
+        });
+
+        /* =========================================================
+           GLOBAL HELPER FUNCTIONS
+           ========================================================= */
+        function dismissIntro() {
+            const introScreen = document.getElementById('comic-intro');
+            if (introScreen) {
+                introScreen.style.transform = 'translateY(-100%)';
+                setTimeout(() => introScreen.remove(), 750);
+            }
+        }
+
+        function showComicToast(msg) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'px-5 py-3.5 bg-comicYellow text-ink border-[3px] border-ink shadow-comic font-mono text-xs font-extrabold uppercase flex items-center gap-2.5 transition-all duration-300 translate-y-3 opacity-0';
+            toast.innerHTML = `<i class="fa-solid fa-bolt text-comicRed text-base"></i><span>${msg}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-3', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-3');
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        function copyEmail() {
+            const emailText = document.getElementById('email-text').textContent;
+            const temp = document.createElement('input');
+            temp.value = emailText;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showComicToast('COPIED! UNIVERSITY EMAIL READY TO PASTE.');
+            } catch (err) {
+                showComicToast(emailText);
+            }
+            document.body.removeChild(temp);
+        }
+
+        function openCaseModal(title, category, figNum, desc, imgSrc, tags, metric) {
+            const modal = document.getElementById('case-modal');
+            document.getElementById('modal-fig').textContent = `${figNum} // CASE ARCHIVE`;
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-category').textContent = category;
+            document.getElementById('modal-metric').textContent = metric;
+            document.getElementById('modal-desc').textContent = desc;
+            document.getElementById('modal-img').src = imgSrc;
+
+            const tagsEl = document.getElementById('modal-tags');
+            tagsEl.innerHTML = '';
+            tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = 'px-3 py-1 bg-paperAlt border-2 border-ink';
+                span.textContent = tag;
+                tagsEl.appendChild(span);
+            });
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCaseModal() {
+            const modal = document.getElementById('case-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.getElementById('case-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'case-modal') closeCaseModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeCaseModal();
+                document.getElementById('index-drawer').classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
